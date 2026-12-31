@@ -30,7 +30,7 @@ Results differ from 0.0.1.0. Please recalculate any stored predictions.
 * `latest_visit()` keeps the most recent row for each athlete.
 * `athlete_report()` draws a one-page summary for one athlete, or saves it as a PDF.
 * `selection_bias()` and `plot_selection_bias()` show whether a squad has more athletes born early in the selection year, or more early maturers, than expected.
-* A guide with examples of everything, in the README and in `vignette("guide", package = "matuR")`.
+* A guide with examples of everything, in the README and in `vignette("guide", package = "matuR")`. It includes a section on which injuries to watch for at each stage of growth.
 
 ## Sample data
 
