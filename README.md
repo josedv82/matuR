@@ -1,9 +1,9 @@
 <!-- README.md is made from this file and vignettes/guide.Rmd. Edit those, then run rmarkdown::render("README.Rmd") -->
 
 [![License:
-MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/license/mit)
 ![](https://www.r-pkg.org/badges/version/matuR)
-![](http://cranlogs.r-pkg.org/badges/grand-total/matuR)
+![](https://cranlogs.r-pkg.org/badges/grand-total/matuR)
 [![R-CMD-check](https://github.com/josedv82/matuR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/josedv82/matuR/actions/workflows/R-CMD-check.yaml)
 [![](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 
