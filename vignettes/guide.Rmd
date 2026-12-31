@@ -108,7 +108,7 @@ No method is exact, so compare several. Moore 1 and Fransen are for males only.
 plot_phv_methods(data_sample)
 ```
 
-If one method is far from the others, check the measurements first, above all sitting height. Methods that agree can still be wrong: they all tend to say too late for early maturers, and too early for late maturers.
+If one method is far from the others, check the measurements first, above all sitting height.
 
 ## 5. Find early and late maturers
 
@@ -124,7 +124,7 @@ Athletes above the shaded area are early and those below are late. Late maturers
 plot_bio_bands(data_sample, bands = "phv")
 ```
 
-Hollow points are borderline: they could belong to the next group. Decide those with the coaches. Bio-banding works best as an addition to age groups, not to replace them.
+Hollow points are borderline: they could belong to the next group. Bio-banding works best as an addition to age groups, not to replace them.
 
 `plot_puberty_stages()` shows the same groups together with the distance to PHV:
 
@@ -135,8 +135,6 @@ plot_puberty_stages(data_sample)
 There is no agreed set of bands. See `?bio_bands` for the published ones, or use your own cut-offs.
 
 ## 7. Follow growth over time
-
-Repeated measurements tell you more than any formula used once.
 
 ```{r growth-rate}
 plot_growth_rate(data_visits)
@@ -160,7 +158,7 @@ The type of injury changes with growth. This is the usual pattern in boys in foo
 | Around PHV | 88 to 95 | Growth-related injuries peak, and move up towards the hip and pelvis |
 | After PHV | Above 95 | Muscle injuries, above all the hamstrings, knee and ankle ligament injuries, and stress fractures of the lower back |
 
-Growth rate matters too. Around PHV, boys growing faster than 7.2 cm per year had 2.8 times more growth-related injuries than those growing at a moderate rate. To see the stage and the latest growth rate together:
+Growth rate matters too. Around PHV, boys growing faster than 7.2 cm per year had 2.8 times more growth-related injuries than those growing at a moderate rate. Below is how you can see the stage and the latest growth rate together:
 
 ```{r}
 latest <- latest_visit(data_visits)
@@ -176,13 +174,11 @@ Some injuries are also linked to later ones:
 * Osgood-Schlatter: more fractures of the same part of the shin bone, although these are still rare ([Milner et al., 2024](https://doi.org/10.1097/BPO.0000000000002757)). One exploratory study also found more stress fractures of the lower back ([Blanchard et al., 2026](https://doi.org/10.1016/j.jsams.2026.01.020)).
 * Sever's: Osgood-Schlatter later on, in a study of only 37 boys ([Watanabe et al., 2018](https://doi.org/10.1177/2325967118792192)).
 
-Use this to decide what to look out for, not to predict who will get injured:
+Don't use this to predict injuries, but to know what to look out for at different growth stages:
 
-* These are links, not proof of cause. Older players also train more and have had more time to get injured.
-* There is little research on girls ([Zoellner et al., 2026](https://doi.org/10.1016/j.ptsp.2025.08.007)), so don't assume that the table fits them.
-* The formulas are less exact than the height records behind the table. In one academy, none of the formulas tested, including Mirwald, Moore, Fransen and Khamis-Roche, linked the growth spurt to growth-related injuries ([Laukhardt et al., 2026](https://doi.org/10.1038/s41598-026-69051-y)).
-
-Pain that doesn't go away needs a doctor or physiotherapist, whatever the stage.
+* These are not proof of cause. Older players also train more and have had more time to get injured.
+* There is little research on girls ([Zoellner et al., 2026](https://doi.org/10.1016/j.ptsp.2025.08.007)).
+* In one academy, none of the formulas tested, including Mirwald, Moore, Fransen and Khamis-Roche, linked the growth spurt to growth-related injuries ([Laukhardt et al., 2026](https://doi.org/10.1038/s41598-026-69051-y)).
 
 ## 9. Look at your squad
 
@@ -212,10 +208,10 @@ for (name in unique(data_visits$Athlete)) {
 }
 ```
 
-Height, weight and maturity are personal data about children. Get consent, share each report only with those who need it, and take care with the words you use: late is not worse than early.
+Height, weight and maturity are personal data about children, so you may need to get consent before sharing. Check what applies to your environment.
 
 ## What these methods can't do
 
-* They were developed with small groups of mostly white children in North America, some of them many decades ago. Expect larger errors in other groups.
-* They give an estimate for one athlete, not a diagnosis. If you are worried about an athlete's growth, refer them to a doctor.
+* They were developed with small groups of mostly Caucasian children in North America, some of them many decades ago. Expect larger errors in other groups.
+* They give an estimate for one athlete, not a diagnosis.
 * They should never be the only reason to select or release an athlete.

@@ -2,7 +2,17 @@ Package: matuR
 Title: Athlete Maturation and Biobanding
 Version: 0.1.0
 Authors@R: person(given = "Jose", family = "Fernandez", role = c("aut", "cre"), email = "jose.fernandezdv@gmail.com")
-Description: Identifying maturation stages across young athletes is paramount for talent identification. Furthermore, the concept of biobanding, or grouping of athletes based on their biological development, instead of their chronological age, has been widely researched. The goal of this package is to help professionals working in the field of strength & conditioning and talent ID obtain common maturation metrics as well as to quickly visualize this information via several plotting options. For the methods behind the computed maturation metrics implemented in this package refer to Khamis, H. J., & Roche, A. F. (1994) <doi:10.1542/peds.94.4.504>, Mirwald, R.L et al., (2002) <doi:10.1097/00005768-200204000-00020> and Cumming, Sean P. et al., (2017) <doi:10.1519/SSC.0000000000000281>. 
+Description: Estimates and visualizes the biological maturation of young athletes
+    from simple body measurements. Includes predicted adult height, age at peak
+    height velocity from several methods, early or late maturation, growth rate
+    from repeated visits, relative age and maturity selection biases in a squad,
+    and a one-page report for each athlete. Athletes can also be grouped by
+    maturity instead of chronological age (biobanding). For the methods see
+    Khamis and Roche (1994) <doi:10.1542/peds.94.4.504>, Mirwald et al. (2002)
+    <doi:10.1097/00005768-200204000-00020>, Moore et al. (2015)
+    <doi:10.1249/MSS.0000000000000588>, Fransen et al. (2018)
+    <doi:10.1123/pes.2017-0009>, Cole et al. (2010) <doi:10.1093/ije/dyq115>
+    and Cumming et al. (2017) <doi:10.1519/SSC.0000000000000281>.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true

@@ -171,7 +171,7 @@ plot_phv_methods(data_sample)
 <img src="man/images/guide-phv-methods-1.png" width="100%" />
 
 If one method is far from the others, check the measurements first,
-above all sitting height. 
+above all sitting height.
 
 ## 5. Find early and late maturers
 
@@ -194,8 +194,9 @@ plot_bio_bands(data_sample, bands = "phv")
 
 <img src="man/images/guide-bio-bands-1.png" width="100%" />
 
-Hollow points are borderline: they could belong to the next group. Bio-banding works best as an addition to
-age groups, not to replace them.
+Hollow points are borderline: they could belong to the next group.
+Bio-banding works best as an addition to age groups, not to replace
+them.
 
 `plot_puberty_stages()` shows the same groups together with the distance
 to PHV:
@@ -210,7 +211,6 @@ There is no agreed set of bands. See `?bio_bands` for the published
 ones, or use your own cut-offs.
 
 ## 7. Follow growth over time
-
 
 ``` r
 plot_growth_rate(data_visits)
@@ -257,7 +257,8 @@ boys in football academies ([Monasterio et al.,
 
 Growth rate matters too. Around PHV, boys growing faster than 7.2 cm per
 year had 2.8 times more growth-related injuries than those growing at a
-moderate rate. Below is how you can see the stage and the latest growth rate together:
+moderate rate. Below is how you can see the stage and the latest growth
+rate together:
 
 ``` r
 latest <- latest_visit(data_visits)
@@ -293,17 +294,17 @@ Some injuries are also linked to later ones:
 - Sever’s: Osgood-Schlatter later on, in a study of only 37 boys
   ([Watanabe et al., 2018](https://doi.org/10.1177/2325967118792192)).
 
-Don't use this to predict injuries but to watch out what to look for at different growth stages:
+Don’t use this to predict injuries, but to know what to look out for at
+different growth stages:
 
-- These are not proof of cause. Older players also train more and
-  have had more time to get injured.
+- These are not proof of cause. Older players also train more and have
+  had more time to get injured.
 - There is little research on girls ([Zoellner et al.,
   2026](https://doi.org/10.1016/j.ptsp.2025.08.007)).
-  - In one academy, none of the formulas tested, including Mirwald, Moore,
+- In one academy, none of the formulas tested, including Mirwald, Moore,
   Fransen and Khamis-Roche, linked the growth spurt to growth-related
   injuries ([Laukhardt et al.,
   2026](https://doi.org/10.1038/s41598-026-69051-y)).
-
 
 ## 9. Look at your squad
 
@@ -357,14 +358,16 @@ for (name in unique(data_visits$Athlete)) {
 }
 ```
 
-Height, weight and maturity are personal data about children. So you may need to get consent before sharing. Check out what applies to your environment.
+Height, weight and maturity are personal data about children, so you may
+need to get consent before sharing. Check what applies to your
+environment.
 
 ## What these methods can’t do
 
-- They were developed with small groups of mostly caucasian children in
+- They were developed with small groups of mostly Caucasian children in
   North America, some of them many decades ago. Expect larger errors in
   other groups.
-- They give an estimate for one athlete, not a diagnosis. 
+- They give an estimate for one athlete, not a diagnosis.
 - They should never be the only reason to select or release an athlete.
 
 ## Acknowledgement
