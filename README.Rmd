@@ -16,11 +16,7 @@ guide <- guide[-seq_len(which(guide == "---")[2])]
 guide <- sub("dpi = 110", "dpi = 200", guide, fixed = TRUE)
 ```
 
-<img src="man/images/maturlogo.png" align="right" width="150" alt="matuR logo" />
-
-# matuR
-
-### Athlete maturation and biobanding in R
+<img src="man/images/banner.png" width="100%" alt="matuR: athlete maturation and biobanding in R. Same age, different stage. Growth rate curves of an early, an on time and a late maturer, compared at the same age." />
 
 [![CRAN version](https://www.r-pkg.org/badges/version/matuR)](https://cran.r-project.org/package=matuR)
 [![Downloads](https://cranlogs.r-pkg.org/badges/grand-total/matuR)](https://cran.r-project.org/package=matuR)
