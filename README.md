@@ -1,11 +1,7 @@
 
 <!-- README.md is made from this file and vignettes/guide.Rmd. Edit those, then run rmarkdown::render("README.Rmd") -->
 
-<img src="man/images/maturlogo.png" align="right" width="150" alt="matuR logo" />
-
-# matuR
-
-### Athlete maturation and biobanding in R
+<img src="man/images/banner.png" width="100%" alt="matuR: athlete maturation and biobanding in R. Same age, different stage. Growth rate curves of an early, an on time and a late maturer, compared at the same age." />
 
 [![CRAN
 version](https://www.r-pkg.org/badges/version/matuR)](https://cran.r-project.org/package=matuR)
