@@ -10,12 +10,17 @@ Results differ from 0.0.1.0. Please recalculate any stored predictions.
 * Values are no longer rounded between steps, only in the final table.
 * `plot_predicted_height_cm()` and `plot_predicted_height_in()` now draw the full reported error (2.1 inches either side for males, 1.7 for females). It was previously halved.
 
+## Plots
+
+* All plots and the athlete report have a new design, with clearer labels, legends and colours that are easier to tell apart with colour blindness. They are still `ggplot` objects, so you can change them.
+* Plots of predicted height and maturity offset now show each value. The growth chart shows the likely range of the predicted adult height.
+* `plot_biological_age()` and `plot_puberty_stages()` name fewer athletes when there are more than 30, so the points can be read.
+
 ## New functions
 
 * `maturity_offset()` compares age at PHV from four methods: Mirwald, Moore 1, Moore 2 and the Fransen maturity ratio. `plot_phv_methods()` shows where they disagree.
 * `maturity_timing()` gives biological age, early, on time or late maturation, and height percentiles. `plot_biological_age()` shows biological against chronological age.
 * `bio_bands()` groups athletes with several published sets of bands or your own, and marks borderline athletes. `plot_bio_bands()` shows the groups.
-
 * `growth_rate()` calculates growth in cms and kgs per year from repeated visits, and marks fast and slow growth.
 * `sitar_phv()` estimates age at PHV from each athlete's own heights over time, with the SITAR method. `plot_growth_rate()` shows measured and fitted growth together.
 * `adjust_parent_heights()` corrects parents' heights that were reported instead of measured.

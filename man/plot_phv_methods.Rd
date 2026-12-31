@@ -15,7 +15,7 @@ plot_phv_methods(data, methods = c("mirwald", "moore1", "moore2", "fransen"))
 A plot \code{(ggplot)}
 }
 \description{
-This function returns a ggplot object with each athlete's estimated age at PHV by every method, next to their current age. A long line means that the methods disagree, so the estimate is less certain. Methods agreeing does not make them right: they share the same limitations. See \strong{\code{maturity_offset()}}
+This function returns a ggplot object with each athlete's estimated age at PHV by every method, next to their current age. A long grey bar means that the methods disagree, so the estimate is less certain. Methods agreeing does not make them right: they share the same limitations. See \strong{\code{maturity_offset()}}
 }
 \examples{
 plot_phv_methods(data_sample)

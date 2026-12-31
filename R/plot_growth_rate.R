@@ -52,24 +52,20 @@ plot_growth_rate <- function(data, athletes = NULL, min_days = 90) {
   plot <- ggplot2::ggplot(rates)
   if (!is.null(peaks)) {
     plot <- plot +
-      ggplot2::geom_rect(data = peaks, ggplot2::aes(xmin = Lower, xmax = Upper, ymin = -Inf, ymax = Inf), fill = "grey90") +
-      ggplot2::geom_vline(data = peaks, ggplot2::aes(xintercept = PHV), color = "grey50", linetype = 2) +
-      ggplot2::geom_line(data = curves, ggplot2::aes(x = Age, y = Rate), color = "grey40")
+      ggplot2::geom_rect(data = peaks, ggplot2::aes(xmin = Lower, xmax = Upper, ymin = -Inf, ymax = Inf), fill = "#f0f0f0") +
+      ggplot2::geom_vline(data = peaks, ggplot2::aes(xintercept = PHV), color = neutral, linewidth = 0.5, linetype = "42") +
+      ggplot2::geom_line(data = curves, ggplot2::aes(x = Age, y = Rate), color = neutral, linewidth = 0.7)
   }
 
   plot +
     ggplot2::geom_segment(ggplot2::aes(x = Start, xend = End, y = `Growth Rate (CM/year)`, yend = `Growth Rate (CM/year)`,
-                                       color = `Growth Status`), linewidth = 1.8) +
+                                       color = `Growth Status`), linewidth = 2.2) +
     ggplot2::facet_wrap(~Athlete) +
-    ggplot2::scale_color_manual(values = c("Slow" = "#56B4E9", "Moderate" = "#0072B2", "Fast" = "#D55E00")) +
-    ggplot2::ylab("Growth Rate (CM/year) \n") + ggplot2::xlab("\n Age (Years)") +
-    ggplot2::labs(title = "Growth Rate", subtitle = "Measured between visits (bars) and fitted by SITAR (line). Shaded: likely age at PHV \n") +
-    ggplot2::theme_light() +
-    ggplot2::theme(axis.title = ggplot2::element_text(color = "grey50", hjust = 1),
-          plot.subtitle = ggplot2::element_text(color = "grey50"),
-          panel.grid.minor = ggplot2::element_blank(),
-          panel.grid.major = ggplot2::element_line(linetype = 2),
-          strip.background = ggplot2::element_rect(fill = "black"),
-          legend.position = "bottom")
+    ggplot2::scale_color_manual(values = c("Slow" = "#84b9f3", "Moderate" = blue, "Fast" = orange)) +
+    ggplot2::scale_x_continuous(breaks = seq(0, 30, by = 1)) +
+    ggplot2::scale_y_continuous(breaks = seq(-20, 40, by = 2)) +
+    ggplot2::labs(title = "Growth rate", subtitle = "Bars: measured between visits. Line: fitted curve. Grey area: likely age at PHV",
+                  x = "Age (years)", y = "Growth rate (cm per year)") +
+    theme_matur(grid = "y")
 
 }

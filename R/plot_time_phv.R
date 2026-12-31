@@ -24,25 +24,20 @@ plot_time_phv <- function(data) {
                   Athlete = stats::reorder(Athlete, Diff))
 
   # The column of differences sits to the right of the oldest age shown
-  column <- max(17, dat$Age + 0.6, dat$`Age @ PHV` + 0.6)
+  column <- max(dat$Age, dat$`Age @ PHV`) + 0.9
 
   ggplot2::ggplot(dat, ggplot2::aes(y = Athlete)) +
-    ggplot2::annotate("rect", xmin = column - 0.2, xmax = Inf, ymin = -Inf, ymax = Inf, fill = "gray") +
-    ggplot2::geom_segment(ggplot2::aes(x = Age, xend = `Age @ PHV`, yend = Athlete), color = "gray", linewidth = 1) +
-    ggplot2::geom_point(ggplot2::aes(x = Age, color = "Current Age"), size = 3) +
-    ggplot2::geom_point(ggplot2::aes(x = `Age @ PHV`, color = "Age @ PHV"), size = 3) +
-    ggplot2::geom_text(ggplot2::aes(x = column, label = Label), fontface = "bold", size = 3, color = "black") +
-    ggplot2::annotate("text", x = column, y = -0.2, label = "Diff", color = "white", size = 3) +
-    ggplot2::annotate("text", x = column, y = -1, label = "") +
-    ggplot2::scale_color_manual(name = "Time", values = c("Current Age" = "deepskyblue4", "Age @ PHV" = "deepskyblue3")) +
-    ggplot2::ylab("Athlete \n") + ggplot2::xlab("\n Years") +
-    ggplot2::labs(title = "Time to PHV", subtitle = "Length of time (in years) between Current Age and Age at PHV \n") +
-    ggplot2::theme_light() +
-    ggplot2::theme(axis.title.x = ggplot2::element_text(color = "grey", hjust = 0.9),
-          axis.title.y = ggplot2::element_text(color = "grey", hjust = 1),
-          plot.subtitle = ggplot2::element_text(color = "darkgray"),
-          panel.grid.minor = ggplot2::element_blank(),
-          panel.grid.major = ggplot2::element_line(linetype = 2),
-          legend.title = ggplot2::element_text(face = "bold"))
+    ggplot2::geom_segment(ggplot2::aes(x = Age, xend = `Age @ PHV`, yend = Athlete), color = "#d4d4d4", linewidth = 1.3) +
+    ring_point(ggplot2::aes(x = `Age @ PHV`, fill = "Age at PHV"), shape = 21) +
+    ring_point(ggplot2::aes(x = Age, fill = "Age now"), shape = 21) +
+    ggplot2::geom_text(ggplot2::aes(x = column, label = Label), hjust = 1, size = 3.1, color = ink) +
+    ggplot2::annotate("text", x = column, y = nrow(dat) + 1.1, label = "Years to PHV", hjust = 1, size = 3.1, fontface = "bold", color = ink) +
+    ggplot2::scale_fill_manual(values = c("Age now" = ink, "Age at PHV" = blue), breaks = c("Age now", "Age at PHV")) +
+    ggplot2::scale_y_discrete(expand = ggplot2::expansion(add = c(0.7, 1.7))) +
+    ggplot2::scale_x_continuous(breaks = seq(0, 30, by = 1)) +
+    ggplot2::labs(title = "Time to PHV", subtitle = "Age now and estimated age at the growth spurt. A minus means that it has passed",
+                  x = "Age (years)", y = NULL) +
+    ggplot2::guides(fill = ring_legend()) +
+    theme_matur()
 
 }

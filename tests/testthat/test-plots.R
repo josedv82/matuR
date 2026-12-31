@@ -37,6 +37,34 @@ test_that("athletes outside the usual ranges are still shown", {
   for (f in all_plots[1:5]) expect_silent(draw(f(d)))
 })
 
+test_that("plots draw for one athlete and for a large squad", {
+  for (f in c(all_plots[1:5], plot_bio_bands, plot_biological_age, plot_phv_methods)) {
+    expect_silent(draw(f(data_sample[2, ])))
+    expect_silent(draw(f(data_academy)))
+  }
+  expect_match(plot_puberty_stages(data_academy)$labels$caption, "up to 30")
+  expect_match(plot_biological_age(data_academy)$labels$caption, "early and late")
+  expect_null(plot_puberty_stages(data_sample)$labels$caption)
+})
+
+test_that("points have the name of the right athlete", {
+  names_shown <- function(plot) {
+    layers <- ggplot2::ggplot_build(plot)$data
+    shown <- Filter(function(x) "point.size" %in% names(x) || any(grepl("^Athlete", x$label)), layers)[[1]]
+    shown[shown$label != "", c("x", "y", "label")]
+  }
+  results <- maturation_cm(data_sample)
+  shown <- names_shown(plot_puberty_stages(data_sample))
+  expect_setequal(shown$label, data_sample$Athlete)
+  expect_equal(shown$x, results$`Maturity Offset (years)`[match(shown$label, results$Athlete)])
+
+  timing <- maturity_timing(data_academy)
+  timing <- timing[!is.na(timing$`Biological Age`) & timing$Timing != "On time", ]
+  shown <- names_shown(plot_biological_age(data_academy))
+  expect_setequal(shown$label, timing$Athlete)
+  expect_equal(shown$y, timing$`Biological Age`[match(shown$label, timing$Athlete)])
+})
+
 test_that("growth charts check the athlete", {
   expect_error(plot_growth_male(data_sample, "Nobody"), "not found.*Nobody")
   expect_error(plot_growth_male(data_sample, "Athlete 18"), "male athletes.*Athlete 18")

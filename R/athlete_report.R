@@ -100,12 +100,7 @@ report_tiles <- function(r) {
 }
 
 report_panels <- function(visits, r, bands, labels) {
-  style <- ggplot2::theme_light(base_size = 9) +
-    ggplot2::theme(axis.title = ggplot2::element_text(color = "grey50"),
-          plot.subtitle = ggplot2::element_text(color = "grey50"),
-          panel.grid.minor = ggplot2::element_blank(),
-          panel.grid.major = ggplot2::element_line(linetype = 2),
-          legend.position = "bottom", legend.title = ggplot2::element_blank())
+  style <- theme_matur(base_size = 9, grid = "xy") + ggplot2::theme(plot.margin = ggplot2::margin(6, 8, 4, 8))
 
   # 1. Heights on the growth chart
   chart <- matuR::curves[matuR::curves$Gender == visits$Gender[1], ]
@@ -117,16 +112,16 @@ report_panels <- function(visits, r, bands, labels) {
   from <- min(8, floor(m$age))
   chart <- chart[chart$Years >= from, ]
   growth <- ggplot2::ggplot(heights, ggplot2::aes(x = Age, y = Height)) +
-    ggplot2::geom_ribbon(data = chart, ggplot2::aes(x = Years, ymin = P3, ymax = P97), inherit.aes = FALSE, fill = "skyblue1", alpha = 0.6) +
-    ggplot2::geom_ribbon(data = chart, ggplot2::aes(x = Years, ymin = P25, ymax = P75), inherit.aes = FALSE, fill = "skyblue3", alpha = 0.7) +
-    ggplot2::geom_line(data = chart, ggplot2::aes(x = Years, y = P50), color = "white", linetype = 2) +
-    ggplot2::geom_point(color = "deeppink", size = 1.8) +
-    ggplot2::labs(title = "Height", subtitle = "Bands: middle 50% and 94% of children in the United States", x = "Age (Years)", y = "Height (CM)") +
+    ggplot2::geom_ribbon(data = chart, ggplot2::aes(x = Years, ymin = P3, ymax = P97), inherit.aes = FALSE, fill = "#e3effd") +
+    ggplot2::geom_ribbon(data = chart, ggplot2::aes(x = Years, ymin = P25, ymax = P75), inherit.aes = FALSE, fill = "#a9cff8") +
+    ggplot2::geom_line(data = chart, ggplot2::aes(x = Years, y = P50), color = "white", linewidth = 0.7) +
+    ring_point(shape = 21, fill = orange, size = 2.4) +
+    ggplot2::labs(title = "Height", subtitle = "Bands: middle 50% and 94% of children in the United States", x = "Age (years)", y = "Height (cm)") +
     style
   if (!is.na(adult)) {
     growth <- growth +
-      ggplot2::annotate("pointrange", x = 20.7, y = adult, ymin = adult - r$error, ymax = adult + r$error, color = "deeppink", size = 0.3) +
-      ggplot2::annotate("text", x = 20.7, y = adult + r$error, label = "Adult", color = "deeppink", size = 2.8, vjust = -0.6)
+      ggplot2::annotate("pointrange", x = 20.7, y = adult, ymin = adult - r$error, ymax = adult + r$error, color = orange, size = 0.3) +
+      ggplot2::annotate("text", x = 20.7, y = adult + r$error, label = "Adult", color = ink, size = 2.8, vjust = -0.6)
   }
 
   # 2. Age at PHV by method
@@ -137,29 +132,29 @@ report_panels <- function(visits, r, bands, labels) {
     middle <- mean(range(dat$Age, r$age))
     half <- max(1.5, diff(range(dat$Age, r$age)) / 2 + 0.3)
     ggplot2::ggplot(dat, ggplot2::aes(x = Age, y = Method)) +
-      ggplot2::geom_vline(xintercept = r$age, color = "grey40") +
-      ggplot2::geom_point(color = "deepskyblue4", size = 2.5) +
-      ggplot2::geom_text(ggplot2::aes(label = formatC(Age, 1, format = "f")), size = 2.8, vjust = -1) +
+      ggplot2::geom_vline(xintercept = r$age, color = ink_soft, linewidth = 0.5) +
+      ring_point(shape = 21, fill = blue, size = 3) +
+      ggplot2::geom_text(ggplot2::aes(label = formatC(Age, 1, format = "f")), size = 2.8, vjust = -1, color = ink) +
       ggplot2::xlim(middle - half, middle + half) +
-      ggplot2::labs(title = "Age at PHV by method", subtitle = "The vertical line is the current age", x = "Age (Years)", y = NULL) +
+      ggplot2::labs(title = "Age at PHV by method", subtitle = "The vertical line is the current age", x = "Age (years)", y = NULL) +
       style
   }
 
   # 3. Bio-band
   band <- if (!is.na(r$band$Band)) {
     suppressWarnings(plot_bio_bands(visits[nrow(visits), ], bands, labels)) +
-      ggplot2::labs(title = "Bio-band", subtitle = "% of predicted adult height. The line allows for an error of 2 cm", x = "% Adult Height") +
+      ggplot2::labs(title = "Bio-band", subtitle = "% of predicted adult height. The line allows for an error of 2 cm", x = "% of adult height") +
       ggplot2::guides(shape = "none") +
       style + ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_blank(),
                     axis.text.y = ggplot2::element_blank(), axis.ticks.y = ggplot2::element_blank(),
-                    panel.grid.major = ggplot2::element_blank())
+                    panel.grid.major.x = ggplot2::element_blank(), panel.grid.major.y = ggplot2::element_blank())
   }
 
   # 4. Growth rate, with several visits
   rate <- if (!is.null(r$rate)) {
     suppressWarnings(plot_growth_rate(visits)) +
       ggplot2::labs(title = "Growth rate", subtitle = "Measured between visits (bars). With enough visits, the fitted curve (line) and likely age at PHV (shaded)",
-                    x = "Age (Years)", y = "CM per year") +
+                    x = "Age (years)", y = "cm per year") +
       style + ggplot2::theme(strip.background = ggplot2::element_blank(), strip.text = ggplot2::element_blank())
   }
 
@@ -179,7 +174,7 @@ draw_report <- function(athlete, r, panels) {
   panel <- function(plot, where, missing) {
     if (is.null(plot)) {
       grid::pushViewport(where)
-      text(missing, 0.05, 0.5, 9, "grey50")
+      text(missing, 0.05, 0.5, 9, ink_soft)
       grid::popViewport()
     } else {
       print(plot, vp = where, newpage = FALSE)
@@ -187,7 +182,7 @@ draw_report <- function(athlete, r, panels) {
   }
 
   grid::pushViewport(area(0, 0.93, 1, 0.07))
-  grid::grid.rect(gp = grid::gpar(fill = "black", col = NA))
+  grid::grid.rect(gp = grid::gpar(fill = ink, col = NA))
   text(athlete, 0.05, 0.62, 18, "white", "bold")
   text(paste0(r$basic$Gender, ", ", formatC(r$timing$Age, 1, format = "f"), " years. Tested on ", format(r$date), "."),
        0.05, 0.25, 10, "grey85")
@@ -198,10 +193,10 @@ draw_report <- function(athlete, r, panels) {
     column <- (i - 1) %% 3
     row <- (i - 1) %/% 3
     grid::pushViewport(area(0.05 + column * 0.305, 0.845 - row * 0.085, 0.29, 0.075))
-    grid::grid.rect(gp = grid::gpar(fill = "grey95", col = NA))
-    text(tiles[[i]][1], 0.05, 0.82, 9, "grey40")
+    grid::grid.rect(gp = grid::gpar(fill = "#f5f5f5", col = NA))
+    text(tiles[[i]][1], 0.05, 0.82, 9, ink_soft)
     text(tiles[[i]][2], 0.05, 0.50, 15, "black", "bold")
-    text(tiles[[i]][3], 0.05, 0.18, 8, "grey40")
+    text(tiles[[i]][3], 0.05, 0.18, 8, ink_soft)
     grid::popViewport()
   }
 
@@ -215,6 +210,6 @@ draw_report <- function(athlete, r, panels) {
   if (several) panel(panels$rate, area(0.04, 0.05, 0.92, top - strip - 0.07))
 
   text("PHV is peak height velocity, the fastest point of the growth spurt. All results are estimates and can be wrong for one athlete.",
-       0.05, 0.03, 7.5, "grey50")
-  text("Use them with other information, and measure again every 3 to 6 months. Made with matuR.", 0.05, 0.017, 7.5, "grey50")
+       0.05, 0.03, 7.5, ink_soft)
+  text("Use them with other information, and measure again every 3 to 6 months. Made with matuR.", 0.05, 0.017, 7.5, ink_soft)
 }

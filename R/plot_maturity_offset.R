@@ -17,28 +17,25 @@ plot_maturity_offset <- function(data) {
 
   dat <- maturation_cm(data) %>%
     dplyr::filter(!is.na(`Maturity Offset (years)`)) %>%
-    dplyr::mutate(Type = ifelse(`Maturity Offset (years)` > 0, "Past PHV", "Before PHV"),
+    dplyr::mutate(Type = ifelse(`Maturity Offset (years)` > 0, "After PHV", "Before PHV"),
+                  Label = ifelse(`Maturity Offset (years)` == 0, "0", sprintf("%+.1f", `Maturity Offset (years)`)),
+                  Side = ifelse(`Maturity Offset (years)` > 0, 1, -1),
                   Athlete = stats::reorder(Athlete, `Maturity Offset (years)`))
 
   # Symmetric around PHV, and wide enough for every athlete
-  limit <- max(4, ceiling(abs(dat$`Maturity Offset (years)`)))
+  limit <- max(3, ceiling(abs(dat$`Maturity Offset (years)`) + 0.4))
 
-  ggplot2::ggplot(dat, ggplot2::aes(x = `Maturity Offset (years)`, y = Athlete, color = Type)) +
-    ggplot2::geom_segment(ggplot2::aes(xend = 0, yend = Athlete), linewidth = 1) +
-    ggplot2::geom_vline(xintercept = 0, color = "white") +
-    ggplot2::geom_point(size = 3) +
-    ggplot2::annotate("text", x = 0, y = -0.2, label = "PHV", color = "grey50", size = 3) +
-    ggplot2::annotate("text", x = 0, y = -1, label = "") +
-    ggplot2::scale_color_manual(name = "Time", values = c("Past PHV" = "deepskyblue3", "Before PHV" = "darkred")) +
-    ggplot2::xlim(-limit, limit) +
-    ggplot2::ylab("Athlete \n") + ggplot2::xlab("\n Years") +
-    ggplot2::labs(title = "Maturity Offset", subtitle = "Length of time (in years) from PHV \n") +
-    ggplot2::theme_light() +
-    ggplot2::theme(axis.title.x = ggplot2::element_text(color = "grey", hjust = 1),
-          axis.title.y = ggplot2::element_text(color = "grey", hjust = 1),
-          plot.subtitle = ggplot2::element_text(color = "darkgray"),
-          panel.grid.minor = ggplot2::element_blank(),
-          panel.grid.major = ggplot2::element_line(linetype = 2),
-          legend.title = ggplot2::element_text(face = "bold"))
+  ggplot2::ggplot(dat, ggplot2::aes(x = `Maturity Offset (years)`, y = Athlete)) +
+    ggplot2::geom_segment(ggplot2::aes(xend = 0, yend = Athlete, color = Type), linewidth = 1.3, show.legend = FALSE) +
+    ggplot2::geom_vline(xintercept = 0, color = ink_soft, linewidth = 0.5) +
+    ring_point(ggplot2::aes(fill = Type), shape = 21) +
+    ggplot2::geom_text(ggplot2::aes(x = `Maturity Offset (years)` + 0.16 * Side, label = Label, hjust = (1 - Side) / 2), size = 3, color = ink) +
+    ggplot2::scale_color_manual(values = c("Before PHV" = blue, "After PHV" = orange)) +
+    ggplot2::scale_fill_manual(values = c("Before PHV" = blue, "After PHV" = orange), breaks = c("Before PHV", "After PHV")) +
+    ggplot2::scale_x_continuous(limits = c(-limit, limit), breaks = seq(-limit, limit, by = 1),
+                                labels = function(x) ifelse(x == 0, "PHV", sprintf("%+d", as.integer(x)))) +
+    ggplot2::labs(title = "Maturity offset", subtitle = "Years before or after the growth spurt", x = "Years from PHV", y = NULL) +
+    ggplot2::guides(fill = ring_legend()) +
+    theme_matur()
 
 }

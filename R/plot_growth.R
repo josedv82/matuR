@@ -17,48 +17,53 @@ plot_growth <- function(data, athlete, gender) {
 
   athlete <- maturation_cm(data) %>% dplyr::filter(!is.na(Age), !is.na(`Height (CM)`))
   predicted <- athlete %>% dplyr::filter(!is.na(`Estimated Adult Height (CM)`))
-  top <- max(220, athlete$`Height (CM)` + 5, predicted$`Estimated Adult Height (CM)` + 5)
+  error <- if (gender == "Male") 2.1 * cm_per_in else 1.7 * cm_per_in
 
+  # Start a little before the youngest athlete, so the curves aren't squashed
+  from <- max(2, min(8, floor(athlete$Age) - 1))
   curve <- matuR::curves %>%
     dplyr::filter(Gender == gender) %>%
-    dplyr::mutate(Years = Agemos / 12)
+    dplyr::mutate(Years = Agemos / 12) %>%
+    dplyr::filter(Years >= from)
+  bottom <- min(curve$P3, athlete$`Height (CM)`) - 4
+  top <- max(curve$P97, athlete$`Height (CM)`, predicted$`Estimated Adult Height (CM)` + error) + 8
+
+  last <- curve[which.max(curve$Years), ]
+  percentiles <- data.frame(Height = c(last$P3, last$P50, last$P97), Label = c("3rd", "50th", "97th"))
+  adult_at <- 22
+
+  # With one athlete the title has the name
+  one <- length(unique(athlete$Athlete)) == 1
+  value <- function(height, name) paste0(if (one) "" else paste0(name, "\n"), formatC(height, 1, format = "f"), " cm")
+  athlete$Label <- value(athlete$`Height (CM)`, athlete$Athlete)
+  predicted$Label <- value(predicted$`Estimated Adult Height (CM)`, predicted$Athlete)
+
+  ribbon <- function(low, high, fill) {
+    ggplot2::geom_ribbon(ggplot2::aes(x = Years, ymin = .data[[low]], ymax = .data[[high]], fill = fill))
+  }
+  shades <- c("3 to 97" = "#e3effd", "10 to 90" = "#cce3fd", "25 to 75" = "#a9cff8")
 
   ggplot2::ggplot(curve) +
-    ggplot2::annotate("rect", xmin = 1.9, xmax = 6, ymin = 187, ymax = 216, fill = "white") +
-    ggplot2::annotate("text", x = 3.9, y = 215, label = "Normal Growth Curve", color = "black", size = 3) +
-    ggplot2::annotate("rect", xmin = 2, xmax = 2.6, ymin = 205, ymax = 210, fill = "skyblue1") +
-    ggplot2::annotate("text", x = 4, y = 208, label = "3-97 Percentiles", color = "black", size = 2) +
-    ggplot2::annotate("rect", xmin = 2, xmax = 2.6, ymin = 200, ymax = 205, fill = "skyblue2") +
-    ggplot2::annotate("text", x = 4, y = 203, label = "5-95 Percentiles", color = "black", size = 2) +
-    ggplot2::annotate("rect", xmin = 2, xmax = 2.6, ymin = 195, ymax = 200, fill = "skyblue3") +
-    ggplot2::annotate("text", x = 4, y = 198, label = "10-90 Percentiles", color = "black", size = 2) +
-    ggplot2::annotate("rect", xmin = 2, xmax = 2.6, ymin = 190, ymax = 195, fill = "skyblue4") +
-    ggplot2::annotate("text", x = 4, y = 193, label = "25-75 Percentiles", color = "black", size = 2) +
-    ggplot2::annotate("rect", xmin = 20, xmax = 22, ymin = max(curve$P3), ymax = max(curve$P97), fill = "black", alpha = .8) +
-    ggplot2::annotate("text", x = 21.5, y = 75, label = "Adult Years", color = "black", size = 3) +
-    ggplot2::geom_ribbon(ggplot2::aes(ymin=P3, ymax=P97, x=Years), fill = "skyblue1") +
-    ggplot2::geom_ribbon(ggplot2::aes(ymin=P5, ymax=P95, x=Years), fill = "skyblue2") +
-    ggplot2::geom_ribbon(ggplot2::aes(ymin=P10, ymax=P90, x=Years), fill = "skyblue3") +
-    ggplot2::geom_ribbon(ggplot2::aes(ymin=P25, ymax=P75, x=Years), fill = "skyblue4") +
-    ggplot2::geom_line(ggplot2::aes(y=P50, x=Years), colour = "gray", linetype = 2) +
-    ggplot2::geom_vline(xintercept = 20, color = "black") +
-    ggplot2::geom_curve(data = athlete, ggplot2::aes(x = Age, y = `Height (CM)`, xend = 16.5, yend = 135), color = "black", curvature = 0.2, linewidth = 0.5, linetype = 1) +
-    ggplot2::annotate("text", x = 17, y = 125, label = "Current \n Height", color = "black", size = 3) +
-    ggplot2::geom_point(data = athlete, ggplot2::aes(Age, `Height (CM)`), color = "deeppink", size = 3) +
-    ggplot2::geom_point(data = predicted, ggplot2::aes(21, `Estimated Adult Height (CM)`), color = "deeppink", size = 3) +
-    ggplot2::geom_text(data = predicted, ggplot2::aes(21, `Estimated Adult Height (CM)`, label = `Estimated Adult Height (CM)`), color = "deeppink", size = 3, vjust = -1) +
-    ggplot2::geom_curve(data = predicted, ggplot2::aes(x = Age, y = `Height (CM)`, xend = 21, yend = `Estimated Adult Height (CM)`), color = "deeppink", curvature = -0.05, linewidth = 0.5, linetype = 1) +
-    ggplot2::scale_x_continuous(breaks = seq(0, 20, by = 2.5)) +
-    ggplot2::ylim(75, top) +
-    ggplot2::ylab("Height (CM) \n") + ggplot2::xlab("Years") +
-    ggplot2::labs(title = "Projected Height (CM)", subtitle = "vs standard growth curves: United States \n", caption = "For more information about growth charts visit https://www.cdc.gov/growthcharts/") +
-    ggplot2::theme_light() +
-    ggplot2::theme(axis.title.x = ggplot2::element_text(color = "grey", hjust = 1),
-          axis.title.y = ggplot2::element_text(color = "grey", hjust = 1),
-          plot.subtitle = ggplot2::element_text(color = "darkgray"),
-          plot.caption = ggplot2::element_text(color = "lightblue"),
-          panel.grid.minor = ggplot2::element_blank(),
-          panel.grid.major = ggplot2::element_line(linetype = 2),
-          legend.title = ggplot2::element_blank())
+    ribbon("P3", "P97", "3 to 97") + ribbon("P10", "P90", "10 to 90") + ribbon("P25", "P75", "25 to 75") +
+    ggplot2::geom_line(ggplot2::aes(x = Years, y = P50), color = "white", linewidth = 0.8) +
+    ggplot2::geom_text(data = percentiles, ggplot2::aes(x = 20.1, y = Height, label = Label), hjust = 0, size = 2.8, color = ink_soft) +
+    ggplot2::geom_segment(data = predicted, ggplot2::aes(x = Age, y = `Height (CM)`, xend = adult_at, yend = `Estimated Adult Height (CM)`),
+                          color = orange, linewidth = 0.6, linetype = "42") +
+    ggplot2::geom_segment(data = predicted, ggplot2::aes(x = adult_at, xend = adult_at, y = `Estimated Adult Height (CM)` - error,
+                                                         yend = `Estimated Adult Height (CM)` + error), color = "#fac7ab", linewidth = 2.2, lineend = "round") +
+    ring_point(data = athlete, ggplot2::aes(x = Age, y = `Height (CM)`), shape = 21, fill = orange, size = 3.8) +
+    ring_point(data = predicted, ggplot2::aes(x = adult_at, y = `Estimated Adult Height (CM)`), shape = 21, fill = orange, size = 3.8) +
+    ggrepel::geom_text_repel(data = athlete, ggplot2::aes(x = Age, y = `Height (CM)`, label = Label), nudge_x = 0.6, nudge_y = -5, hjust = 0,
+                             seed = 1, size = 3.3, fontface = "bold", color = ink, lineheight = 0.95, segment.color = NA) +
+    ggrepel::geom_text_repel(data = predicted, ggplot2::aes(x = adult_at, y = `Estimated Adult Height (CM)`, label = Label), nudge_x = 0.4, hjust = 0,
+                             direction = "y", xlim = c(adult_at + 0.35, NA), seed = 1, size = 3.3, fontface = "bold", color = ink, lineheight = 0.95, segment.color = NA) +
+    ggplot2::scale_fill_manual(values = shades, breaks = names(shades), name = "Percentiles") +
+    ggplot2::scale_x_continuous(limits = c(from, adult_at + 2.6), breaks = c(seq(0, 20, by = 2), adult_at), labels = c(seq(0, 20, by = 2), "Adult"), expand = c(0.01, 0)) +
+    ggplot2::scale_y_continuous(limits = c(bottom, top), breaks = seq(0, 300, by = 20), expand = c(0, 0)) +
+    ggplot2::labs(title = if (one) paste("Height and predicted adult height:", athlete$Athlete[1]) else "Height and predicted adult height",
+                  subtitle = paste0("Compared with ", if (gender == "Male") "boys" else "girls", " in the United States. The bar shows the likely adult range"),
+                  x = "Age (years)", y = "Height (cm)", caption = "Growth charts: www.cdc.gov/growthcharts") +
+    theme_matur(grid = "y") +
+    ggplot2::theme(legend.title = ggplot2::element_text(color = ink_soft, size = ggplot2::rel(0.85)))
 
 }

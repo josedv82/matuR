@@ -111,7 +111,7 @@ If one method is far from the others, check the measurements first, above all si
 
 ## 5. Find early and late maturers
 
-```{r biological-age, fig.height = 5.5}
+```{r biological-age, fig.height = 6}
 plot_biological_age(data_sample)
 ```
 

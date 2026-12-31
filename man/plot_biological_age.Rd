@@ -16,7 +16,7 @@ A plot \code{(ggplot)}
 This function returns a ggplot object comparing biological and chronological age. Athletes above the line are ahead of the average child of their age, and those below are behind. The shaded area is within 1 year. See \strong{\code{maturity_timing()}} for how biological age is calculated.
 }
 \details{
-Athletes above 99\% of adult height are not shown, because their growth is almost finished and biological age can't be estimated. The caption says how many.
+Athletes above 99\% of adult height are not shown, because their growth is almost finished and biological age can't be estimated. The caption says how many. With more than 30 athletes, only the early and late ones are named.
 }
 \examples{
 plot_biological_age(data_sample)
