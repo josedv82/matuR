@@ -1,31 +1,64 @@
 
 <!-- README.md is made from this file and vignettes/guide.Rmd. Edit those, then run rmarkdown::render("README.Rmd") -->
 
+<img src="man/images/maturlogo.png" align="right" width="150" alt="matuR logo" />
+
+# matuR
+
+### Athlete maturation and biobanding in R
+
+[![CRAN
+version](https://www.r-pkg.org/badges/version/matuR)](https://cran.r-project.org/package=matuR)
+[![Downloads](https://cranlogs.r-pkg.org/badges/grand-total/matuR)](https://cran.r-project.org/package=matuR)
+[![R-CMD-check](https://github.com/josedv82/matuR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/josedv82/matuR/actions/workflows/R-CMD-check.yaml)
 [![License:
 MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/license/mit)
-![](https://www.r-pkg.org/badges/version/matuR)
-![](https://cranlogs.r-pkg.org/badges/grand-total/matuR)
-[![R-CMD-check](https://github.com/josedv82/matuR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/josedv82/matuR/actions/workflows/R-CMD-check.yaml)
-[![](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 
-# {matuR}
+Who is early, who is late, and who is about to grow? **matuR** turns
+simple measurements, such as height, weight and the height of the
+parents, into maturation metrics, plots and reports that coaches,
+athletes and parents can read.
 
-### Athlete Maturation and Biobanding
+<table>
+<tr>
+<td width="50%">
+<a href="#3-get-the-main-results"><img src="man/images/guide-gallery-1.png" alt="Growth chart with the predicted adult height" /></a>
+</td>
+<td width="50%">
+<a href="#6-group-athletes-by-maturity"><img src="man/images/guide-gallery-2.png" alt="Athletes grouped by maturity" /></a>
+</td>
+</tr>
+<tr>
+<td width="50%">
+<a href="#7-follow-growth-over-time"><img src="man/images/guide-gallery-3.png" alt="Growth rate over time" /></a>
+</td>
+<td width="50%">
+<a href="#5-find-early-and-late-maturers"><img src="man/images/guide-gallery-4.png" alt="Biological age compared with age" /></a>
+</td>
+</tr>
+</table>
 
-<img src="man/images/maturlogo.png" align="right" width="300" />
+## Quick start
 
-**{matuR}** helps professionals who work with young athletes to
-calculate and visualize common maturation metrics, using simple
-measurements such as height, weight and the height of the parents.
+``` r
+install.packages("matuR")
+library(matuR)
 
-## Installation
+maturation_cm(data_sample)                  # main results
+plot_bio_bands(data_sample, bands = "phv")  # maturity groups
+athlete_report(data_visits, "Athlete 05")   # one-page report
+```
 
-    #Install from CRAN 
-    install.packages("matuR")
+For the development version, use
+`devtools::install_github("josedv82/matuR")`.
 
-    #Install the development version from GitHub  
-    install.packages("devtools")
-    devtools::install_github("josedv82/matuR")
+**Jump to:** [Which function do I need?](#which-function-do-i-need) ·
+[Load your data](#2-load-your-data) · [Growth
+spurt](#4-find-the-growth-spurt) ·
+[Bio-banding](#6-group-athletes-by-maturity) ·
+[Injuries](#8-know-which-injuries-to-watch-for) ·
+[Reports](#10-share-the-results) · [Limits](#what-these-methods-cant-do)
+· [References](#references)
 
 # A practical guide
 
