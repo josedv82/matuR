@@ -22,14 +22,13 @@ Results differ from 0.0.1.0. Please recalculate any stored predictions.
 * `latest_visit()` keeps the most recent row for each athlete.
 * `athlete_report()` draws a one-page summary for one athlete, or saves it as a PDF.
 * `selection_bias()` and `plot_selection_bias()` show whether a squad has more athletes born early in the selection year, or more early maturers, than expected.
-* `adjusted_scores()` and `plot_adjusted_scores()` compare test scores with what is expected for age and maturity.
 * A guide with examples of everything: `vignette("guide", package = "matuR")`.
 
 ## Sample data
 
 * `data_sample` is a new set of 20 invented athletes. The previous one had unrealistic proportions, such as very short sitting heights.
 * `data_visits` is new, with six of the same athletes measured every 6 months.
-* `data_academy` is new, with a squad of 90 invented athletes and two test results.
+* `data_academy` is new, with a squad of 90 invented athletes.
 
 ## Input handling
 

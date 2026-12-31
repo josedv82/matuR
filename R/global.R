@@ -44,11 +44,5 @@ utils::globalVariables(c("% Adult Height",
                          "Rate",
                          "Upper",
                          "Ahead",
-                         "Change",
                          "Height",
-                         "Position",
-                         "Score for Age",
-                         "Score for Age and Maturity",
-                         "Test",
-                         "Direction",
-                         "Row"))
+                         "Position"))

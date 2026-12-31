@@ -60,7 +60,7 @@ Use this template for data collection. Ensure that all fields have information. 
 
 #### Demo Data
 
-**{matuR}** comes with three sample datasets for users to familiarize with the package. The athletes are not real. `data_sample` has one row per athlete, `data_visits` has several visits for each, and `data_academy` is a larger squad with test results.
+**{matuR}** comes with three sample datasets for users to familiarize with the package. The athletes are not real. `data_sample` has one row per athlete, `data_visits` has several visits for each, and `data_academy` is a larger squad.
 
 ```
 library(matuR)
@@ -214,17 +214,6 @@ plot_selection_bias(data_academy)
 ```
 <img src="man/images/selection_bias.png" width="600" />
 
-#### Test Scores Adjusted for Maturity
-
-`adjusted_scores()` compares test scores with what is expected for the athlete's age, and for their age and maturity. It needs at least 20 athletes of the same gender.
-
-```
-tests <- c("Jump (CM)", "Sprint 30 M (S)")
-adjusted_scores(data_academy, tests, lower_is_better = "Sprint 30 M (S)")
-plot_adjusted_scores(data_academy, tests, lower_is_better = "Sprint 30 M (S)")
-```
-<img src="man/images/adjusted_scores.png" width="600" />
-
 ## Considerations
 
 It is beyond the scope of this package to discuss some of the pros and cons of using these methods. However, users should be aware of aspects regarding validity and reliability to better interpret results. Likewise, these methods have been validated in very specific populations, therefore professionals using it with athletes from different countries and ethnicities should be cautious when interpreting results. 
@@ -253,8 +242,6 @@ The methods behind the calculations implemented as part of the functions in this
 * Epstein, L.H., Valoski, A.M., Kalarchian, M.A., & McCurley, J., 1995. Do children lose and maintain weight easier than adults: a comparison of child and parent weight changes from six months to ten years. Obesity Research, 3(5), 411-417. [Link](https://doi.org/10.1002/j.1550-8528.1995.tb00170.x)
 
 * Hill, M., Scott, S., Malina, R.M., McGee, D., & Cumming, S.P., 2020. Relative age and maturation selection biases in academy football. Journal of Sports Sciences, 38(11-12), 1359-1367. [Link](https://doi.org/10.1080/02640414.2019.1649524)
-
-* Owen, C., Till, K., Phibbs, P., et al., 2023. A multidimensional approach to identifying the physical qualities of male English regional academy rugby union players. European Journal of Sport Science, 23(2), 178-188. [Link](https://doi.org/10.1080/17461391.2021.2023658)
 
 * Sean P. Cumming, Rhodri S. Lloyd, John L. Oliver, Joey C. Eisenmann & Robert M. Malina, 2017. Bio-banding in Sport: Applications to competition, talent identification and strength and conditioning of youth athletes, National Strength and Conditioning Association, vol.39, 2 [Link](https://journals.lww.com/nsca-scj/Abstract/2017/04000/Bio_banding_in_Sport__Applications_to_Competition,.6.aspx)
 

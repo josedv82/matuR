@@ -3,8 +3,6 @@ draw <- function(plot) {
   on.exit(dev.off())
   print(plot)
 }
-sprint <- "Sprint 30 M (S)"
-jump <- "Jump (CM)"
 
 test_that("birth quarters follow the start of the season", {
   born <- as.Date(c("2012-01-01", "2012-03-31", "2012-08-31", "2012-09-01", "2012-12-31"))
@@ -30,47 +28,9 @@ test_that("selection_bias counts every athlete once", {
   expect_error(selection_bias(data_visits), "Use latest_visit")
 })
 
-test_that("adjusted scores match the regressions", {
-  out <- adjusted_scores(data_academy, c(jump, sprint), lower_is_better = sprint)
-  expect_equal(nrow(out), 180)
-  male <- data_academy$Gender == "Male"
-  m <- matuR:::measurements(matuR:::check_data(data_academy))
-  percent <- m$height / matuR:::adult_height(m) * 100
-  for (test in c(jump, sprint)) {
-    fit <- lm(data_academy[[test]][male] ~ m$age[male] + percent[male])
-    sign <- if (test == sprint) -1 else 1
-    got <- out[out$Test == test & out$Gender == "Male", ]
-    expect_equal(got$`Score for Age and Maturity`, unname(round(sign * rstandard(fit), 1)))
-  }
-  # a faster sprint than expected is a positive score
-  quick <- out[out$Test == sprint, ]
-  expect_true(all(quick$`Score for Age`[quick$Result < quick$`Expected for Age` - 0.02] > 0))
-})
-
-test_that("late maturers gain from the adjustment", {
-  out <- adjusted_scores(data_academy, jump)
-  timing <- maturity_timing(data_academy)
-  change <- out$`Score for Age and Maturity` - out$`Score for Age`
-  expect_lt(cor(change, timing$`Biological - Chronological Age`, use = "complete.obs"), -0.5)
-})
-
-test_that("adjusted_scores checks its input and small groups", {
-  expect_error(adjusted_scores(data_academy, "Shuttle"), "missing these tests: Shuttle")
-  expect_error(adjusted_scores(data_academy, jump, sprint), "not in `tests`")
-  expect_error(adjusted_scores(data_academy, "Athlete"), "must be numeric")
-  expect_warning(out <- adjusted_scores(data_academy[1:70, ], jump), "At least 20.*10 female")
-  expect_true(all(is.na(out$`Score for Age`[out$Gender == "Female"])))
-  d <- data_academy
-  d[[jump]][3] <- NA
-  expect_silent(out <- adjusted_scores(d, jump))
-  expect_equal(which(is.na(out$`Score for Age`)), 3)
-})
-
 test_that("squad plots draw without warnings", {
   expect_silent(draw(plot_selection_bias(data_academy)))
   expect_silent(draw(plot_selection_bias(data_sample, season_start = 9)))
-  expect_silent(draw(plot_adjusted_scores(data_academy, jump)))
-  expect_silent(draw(plot_adjusted_scores(data_academy, c(jump, sprint), sprint, show = 5)))
   grown <- data_sample[16, ]
   grown$`Date of Birth` <- as.POSIXct("2008-06-01", tz = "UTC")
   grown[c("Height1 (CM)", "Height2 (CM)")] <- 172

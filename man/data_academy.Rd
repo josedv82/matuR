@@ -3,21 +3,17 @@
 \docType{data}
 \name{data_academy}
 \alias{data_academy}
-\title{A sample dataset of a larger squad with test results.}
+\title{A sample dataset of a larger squad.}
 \format{
-Data frame with 15 variables and 90 observations. See \code{data_sample} for the first 13 variables, and:
-\describe{
-\item{\code{Jump (CM)}}{A number. Countermovement jump height in cms.}
-\item{\verb{Sprint 30 M (S)}}{A number. Time to sprint 30 metres in seconds. Lower is better.}
-}
+Data frame with 13 variables and 90 observations. See \code{data_sample} for the variables.
 }
 \usage{
 data_academy
 }
 \description{
-A sample dataset of a larger squad with test results.
+A sample dataset of a larger squad.
 }
 \details{
-Unreal sample data for an invented academy of 60 males and 30 females. As in many real academies, more athletes were born early in the year and most are ahead of average in maturity. It has the same columns as \code{data_sample}, plus two test results for \code{adjusted_scores()}.
+Unreal sample data for an invented academy of 60 males and 30 females, to use with \code{selection_bias()}. As in many real academies, more athletes were born early in the year, and the males are on average ahead in maturity. It has the same columns as \code{data_sample}.
 }
 \keyword{datasets}

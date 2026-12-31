@@ -29,7 +29,6 @@ library(matuR)
 | Who should train or play together? | `bio_bands()` | `plot_bio_bands()` |
 | How fast are they growing now? | `growth_rate()`, `sitar_phv()` | `plot_growth_rate()` |
 | Does our squad favour older or early maturing athletes? | `selection_bias()` | `plot_selection_bias()` |
-| How good is a test result, given their maturity? | `adjusted_scores()` | `plot_adjusted_scores()` |
 | What do I show to the athlete, parents or coaches? | `athlete_report()` | |
 
 ## 1. Measure well
@@ -118,15 +117,7 @@ selection_bias(data_academy)
 
 In this invented academy, more athletes were born early in the year than late, and the boys are on average ahead in maturity. These are two separate problems. If your selection year starts in September, use `season_start = 9`.
 
-## 8. Put test results in context
-
-```{r, fig.height = 5.5}
-plot_adjusted_scores(data_academy, "Sprint 30 M (S)", lower_is_better = "Sprint 30 M (S)")
-```
-
-An arrow to the right means that the athlete is doing better than their age group suggests, given how mature they are. You need at least 20 athletes of the same gender. Remember to list the tests where lower is better, such as sprints.
-
-## 9. Share the results
+## 8. Share the results
 
 ```{r, eval = FALSE}
 athlete_report(data_visits, "Athlete 05", file = "athlete_05.pdf")
