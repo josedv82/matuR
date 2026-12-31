@@ -1,6 +1,6 @@
 #' Predicted Height Plot (Inches)
 #'
-#' This function returns a ggplot object showing the predicted adult height in inches for each athlete in the dataset.
+#' This function returns a ggplot object showing the predicted adult height in inches for each athlete in the dataset. The bars show the error reported for the Khamis-Roche method: 2.1 inches either side for males and 1.7 for females.
 #' For the same plot in centimeters use **`plot_predicted_height_cm()`**
 #'
 #' @param data A data frame. The object containing the raw data we wish to analize.
@@ -14,7 +14,7 @@
 plot_predicted_height_in <- function(data) {
 
   dat <- maturation_in(data) %>%
-    dplyr::mutate(`Error (IN)` = ifelse(Gender == "Male", 2.1 / 2, 1.7 / 2))
+    dplyr::mutate(`Error (IN)` = ifelse(Gender == "Male", 2.1, 1.7))
 
   plot <- ggplot2::ggplot(data = dat, ggplot2::aes(x = `Estimated Adult Height (IN)`, y = reorder(Athlete, `Estimated Adult Height (IN)`))) +
     ggplot2::geom_pointrange(ggplot2::aes(xmin = `Estimated Adult Height (IN)` - `Error (IN)`, xmax = `Estimated Adult Height (IN)` + `Error (IN)`)) +

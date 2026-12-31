@@ -13,7 +13,7 @@ plot_predicted_height_cm(data)
 A plot \code{(ggplot)}
 }
 \description{
-This function returns a ggplot object showing the predicted adult height for each athlete in the dataset.
+This function returns a ggplot object showing the predicted adult height for each athlete in the dataset. The bars show the error reported for the Khamis-Roche method: 2.1 inches either side for males and 1.7 for females.
 For the same plot in inches use \strong{\code{plot_predicted_height_in()}}
 }
 \examples{

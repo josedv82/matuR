@@ -17,6 +17,7 @@ A data frame with the following columns:
 \item{\verb{Testing Date}}{A date. The data collection date for each athlete}
 \item{\verb{Birth Year}}{The year of birth for every athlete}
 \item{Quarter}{The yearly quarter in which athletes were born}
+\item{Age}{Age in years at the time of testing}
 \item{\code{Height (IN)}}{The height in inches for each athlete at the time of testing}
 \item{\verb{Estimated Adult Height (IN)}}{The estimated adult height in inches of the athlete using the Khamis-Roche method. See references for further details.}
 \item{\verb{\% Adult Height}}{Their current height expressed as \%, compared to their predicted adult height}
@@ -30,14 +31,19 @@ A data frame with the following columns:
 This function returns a dataframe wih computed maturation metrics in inches calculated from the raw data imported by the user. See references for further details about the methodology behind each metric.
 For the same table in centimeters use \code{maturation_cm()}
 }
+\details{
+Athletes are never dropped. If a measurement is missing, or the athlete is outside the ages covered by the Khamis-Roche method (4 to 17.5), the metrics that can't be calculated are \code{NA} and a warning names the athletes affected.
+
+\code{Gender} must be \code{"Male"} or \code{"Female"} (\code{"M"} and \code{"F"} also work, in any case). Other values are an error.
+}
 \examples{
 maturation_cm(data_sample)
 
 }
 \references{
-\preformatted{- Khamis, H. J., & Roche, A. F, 1994. Predicting adult height without using skeletal age: The Khamis-Roche method. Pediatrics, 94, 504–507
+\if{html}{\out{<div class="sourceCode">}}\preformatted{- Khamis, H. J., & Roche, A. F, 1994. Predicting adult height without using skeletal age: The Khamis-Roche method. Pediatrics, 94, 504–507. Weight coefficients as corrected in the erratum, Pediatrics, 1995, 95(3), 457
 - Sean P. Cumming, Rhodri S. Lloyd, John L. Oliver, Joey C. Eisenmann & Robert M. Malina, 2017. Bio-banding in Sport: Applications to competition, talent identification and strength and conditioning of youth athletes, National Strength and Conditioning Association, vol.39, 2
 - Mirwald, R.L., Baxter-Jones, A.D.G., Bailey, D.A., & Beunen, G.P., 2002. An assessment of maturity from anthropometric measurements. Medicine and Science Sports Exercise, 34,4, pp. 689–694.
 - Johnson DM, Williams S, Bradley B, Sayer S, Fisher JM. Growing pains : Maturity associated variation in injury risk in academy football. Eur J Sport Sci . 2019:1–9.
-}
+}\if{html}{\out{</div>}}
 }
