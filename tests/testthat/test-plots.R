@@ -25,7 +25,7 @@ test_that("plots leave out athletes whose results can't be calculated", {
 
 test_that("athletes outside the usual ranges are still shown", {
   d <- data_sample[c(1, 2, 15), ]
-  d$`Date of Birth`[1:2] <- as.POSIXct(c("2016-01-01", "2003-01-15"), tz = "UTC")
+  d$`Date of Birth`[1:2] <- as.POSIXct(c("2021-03-15", "2008-04-01"), tz = "UTC")
   small <- c("Height1 (CM)", "Height2 (CM)")
   d[1, small] <- 104
   d[1, c("Sitting Height1 (CM)", "Sitting Height2 (CM)")] <- 98

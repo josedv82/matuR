@@ -36,7 +36,7 @@ Calculates how far each athlete is from peak height velocity (PHV) with up to fo
 
 Females get \code{NA} from the methods published for males only.
 
-Fransen is very sensitive to sitting height. If it is far from the other methods, check that measurement first. Some athletes in \code{data_sample}, which is not real data, have unusually short sitting heights, so their Fransen results are not realistic.
+Fransen is very sensitive to sitting height. If it is far from the other methods, check that measurement first.
 
 All these equations tend to predict PHV too late in early maturers and too early in late maturers, and they are least reliable far from PHV. A warning names athletes outside the ages covered: 8 to 16 for Mirwald and 8 to 17 for the others. Use the result as a guide, not as an exact date.
 }

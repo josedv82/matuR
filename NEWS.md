@@ -16,6 +16,16 @@ Results differ from 0.0.1.0. Please recalculate any stored predictions.
 * `maturity_timing()` gives biological age, early, on time or late maturation, and height percentiles. `plot_biological_age()` shows biological against chronological age.
 * `bio_bands()` groups athletes with several published sets of bands or your own, and marks borderline athletes. `plot_bio_bands()` shows the groups.
 
+* `growth_rate()` calculates growth in cms and kgs per year from repeated visits, and marks fast and slow growth.
+* `sitar_phv()` estimates age at PHV from each athlete's own heights over time, with the SITAR method. `plot_growth_rate()` shows measured and fitted growth together.
+* `adjust_parent_heights()` corrects parents' heights that were reported instead of measured.
+* `latest_visit()` keeps the most recent row for each athlete.
+
+## Sample data
+
+* `data_sample` is a new set of 20 invented athletes. The previous one had unrealistic proportions, such as very short sitting heights.
+* `data_visits` is new, with six of the same athletes measured every 6 months.
+
 ## Input handling
 
 * `Gender` now accepts `"M"`, `"F"` and any letter case. Other values are an error. Previously anything other than `"Male"` was calculated as female.

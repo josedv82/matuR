@@ -17,7 +17,7 @@ Data frame with 13 variables and 20 observations:
 \item{\code{Height2 (CM)}}{A number. Height in cms. Measurement 2.}
 \item{\verb{Sitting Height1 (CM)}}{A number. Length of the trunk in cms for a seated measurement. Measurement 1.}
 \item{\verb{Sitting Height2 (CM)}}{A number. Length of the trunk in cms for a seated measurement. Measurement 2.}
-\item{\verb{Bench Height2 (CM)}}{A number. If the sitting height is done using a chair or a bench, indicate its length, otherwise use 0.}
+\item{\verb{Bench Height (CM)}}{A number. If the sitting height is done using a chair or a bench, indicate its length, otherwise use 0.}
 \item{\verb{Mothers Height (CM)}}{A number. The standing height of the athlete's mother in cms.}
 \item{\verb{Fathers Height (CM)}}{A number. The standing height of the athlete's father in cms.}
 
@@ -30,7 +30,7 @@ data_sample
 A sample dataset for demostration purposes.
 }
 \details{
-A data frame containing unreal sample data for demostration purposes only. It also serves as an example for a template of how user collected data should look.
+A data frame containing unreal sample data (invented athletes with realistic proportions) for demostration purposes only. It also serves as an example for a template of how user collected data should look.
 Use this dataset to learn about the functions on this package.
 }
 \keyword{datasets}

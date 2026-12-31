@@ -35,4 +35,11 @@ utils::globalVariables(c("% Adult Height",
                          "Method",
                          "Start",
                          "Timing",
-                         "Upper %"))
+                         "Upper %",
+                         "Days",
+                         "Growth Rate (CM/year)",
+                         "Growth Status",
+                         "Lower",
+                         "PHV",
+                         "Rate",
+                         "Upper"))

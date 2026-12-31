@@ -46,7 +46,7 @@ test_that("athletes are kept, with a warning, when something can't be calculated
 
   d <- data_sample[1:3, ]
   d$`Date of Birth`[1] <- as.POSIXct("2001-01-01", tz = "UTC")
-  expect_warning(out <- maturation_cm(d), "4 to 17.5.*Athlete 1")
+  expect_warning(out <- maturation_cm(d), "4 to 17.5.*Athlete 01")
   expect_equal(is.na(out$`Estimated Adult Height (CM)`), c(TRUE, FALSE, FALSE))
 })
 
@@ -64,5 +64,5 @@ test_that("unusable input is an error", {
   expect_error(maturation_cm(d), "must be numeric: Height1")
   d <- data_sample
   d$`Date of Birth`[1] <- d$`Testing Date`[1] + 86400
-  expect_error(maturation_cm(d), "before Date of Birth for: Athlete 1")
+  expect_error(maturation_cm(d), "before Date of Birth for: Athlete 01")
 })

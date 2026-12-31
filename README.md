@@ -60,12 +60,13 @@ Use this template for data collection. Ensure that all fields have information. 
 
 #### Demo Data
 
-**{matuR}** comes with a sample dataset for users to familiarize with the package. 
+**{matuR}** comes with two sample datasets for users to familiarize with the package. The athletes are not real. `data_sample` has one row per athlete, and `data_visits` has several visits for each.
 
 ```
 library(matuR)
 
 data_sample
+data_visits
 ```
 
 ## Usage
@@ -84,11 +85,11 @@ The first five athletes:
 
 | Athlete | Gender | Testing Date | Birth Year | Quarter | Age | Height (CM) | Estimated Adult Height (CM) | % Adult Height | Remaining Growth (CM) | Maturity Offset (years) | Age @ PHV | Maturity Category |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Athlete 1 | Male | 2020-07-01 | 2007 | Q1 | 13.5 | 163.2 | 176.8 | 92.4 | 13.5 | -1.1 | 14.6 | Mid-Pubertal |
-| Athlete 02 | Male | 2020-07-01 | 2006 | Q1 | 14.5 | 163.5 | 173.1 | 94.5 | 9.6 | -0.7 | 15.2 | Mid-Pubertal |
-| Athlete 03 | Male | 2020-07-01 | 2005 | Q1 | 15.5 | 166 | 172.6 | 96.2 | 6.6 | -0.3 | 15.8 | Late Pubertal |
-| Athlete 04 | Male | 2020-07-01 | 2005 | Q1 | 15.5 | 166.2 | 172.6 | 96.3 | 6.4 | -0.2 | 15.7 | Late Pubertal |
-| Athlete 05 | Male | 2020-07-01 | 2007 | Q1 | 13.5 | 178 | 196.2 | 90.7 | 18.2 | -1.1 | 14.6 | Mid-Pubertal |
+| Athlete 01 | Male | 2025-09-15 | 2014 | Q2 | 11.3 | 148.6 | 181.1 | 82.1 | 32.4 | -2.3 | 13.6 | Pre-Pubertal |
+| Athlete 02 | Male | 2025-09-15 | 2013 | Q3 | 12.1 | 171.1 | 191.1 | 89.5 | 20.0 | -0.4 | 12.5 | Early Pubertal |
+| Athlete 03 | Male | 2025-09-15 | 2013 | Q1 | 12.6 | 159.6 | 185.7 | 85.9 | 26.1 | -1.0 | 13.6 | Early Pubertal |
+| Athlete 04 | Male | 2025-09-15 | 2012 | Q3 | 13.0 | 153.4 | 177.1 | 86.6 | 23.7 | -1.3 | 14.3 | Early Pubertal |
+| Athlete 05 | Male | 2025-09-15 | 2012 | Q2 | 13.4 | 152.8 | 171.1 | 89.3 | 18.3 | -1.1 | 14.5 | Early Pubertal |
 
 #### Plots
 
@@ -132,7 +133,7 @@ plot_puberty_stages(data_sample)
 
 #### Comparing PHV Methods
 
-`maturity_offset()` estimates age at PHV with up to four methods: Mirwald, Moore 1 (sitting height), Moore 2 (standing height) and the Fransen maturity ratio. Moore 1 and Fransen are for males only. The sample data is not real, and some of its sitting heights are unusually short, which is why Fransen stands out here.
+`maturity_offset()` estimates age at PHV with up to four methods: Mirwald, Moore 1 (sitting height), Moore 2 (standing height) and the Fransen maturity ratio. Moore 1 and Fransen are for males only. Fransen is very sensitive to sitting height, so check that measurement if it is far from the others.
 
 ```
 maturity_offset(data_sample)
@@ -161,6 +162,31 @@ plot_bio_bands(data_sample)
 ```
 <img src="man/images/bio_bands.png" width="600" />
 
+#### Growth Over Time
+
+With several visits per athlete, `growth_rate()` calculates growth in cms and kgs per year, and marks fast and slow growth. `sitar_phv()` estimates age at PHV from the athlete's own heights, and needs at least 3 visits over 1 year. It is best for confirming when PHV happened: before PHV it is no more accurate than the methods above.
+
+```
+growth_rate(data_visits)
+sitar_phv(data_visits)
+plot_growth_rate(data_visits)
+```
+<img src="man/images/growth_rate.png" width="600" />
+
+The other functions expect one row per athlete. Use `latest_visit()` to keep the most recent.
+
+```
+maturation_cm(latest_visit(data_visits))
+```
+
+#### Parents' Heights
+
+People tend to say they are taller than they are. If parents' heights were reported instead of measured, correct them first:
+
+```
+maturation_cm(adjust_parent_heights(data_sample))
+```
+
 ## Considerations
 
 It is beyond the scope of this package to discuss some of the pros and cons of using these methods. However, users should be aware of aspects regarding validity and reliability to better interpret results. Likewise, these methods have been validated in very specific populations, therefore professionals using it with athletes from different countries and ethnicities should be cautious when interpreting results. 
@@ -181,6 +207,12 @@ The methods behind the calculations implemented as part of the functions in this
 * Moore, S.A., McKay, H.A., Macdonald, H., Nettlefold, L., Baxter-Jones, A.D.G., Cameron, N., & Brasher, P.M.A., 2015. Enhancing a somatic maturity prediction model. Medicine and Science in Sports and Exercise, 47(8), 1755-1764.
 
 * Fransen, J., et al., 2018. Improving the prediction of maturity from anthropometric variables using a maturity ratio. Pediatric Exercise Science, 30(2), 296-307. [Link](https://doi.org/10.1123/pes.2017-0009)
+
+* Cole, T.J., Donaldson, M.D.C., & Ben-Shlomo, Y., 2010. SITAR: a useful instrument for growth curve analysis. International Journal of Epidemiology, 39(6), 1558-1566.
+
+* Tuddenham, R.D., & Snyder, M.M., 1954. Physical growth of California boys and girls from birth to eighteen years. University of California Publications in Child Development, 1, 183-364.
+
+* Epstein, L.H., Valoski, A.M., Kalarchian, M.A., & McCurley, J., 1995. Do children lose and maintain weight easier than adults: a comparison of child and parent weight changes from six months to ten years. Obesity Research, 3(5), 411-417. [Link](https://doi.org/10.1002/j.1550-8528.1995.tb00170.x)
 
 * Sean P. Cumming, Rhodri S. Lloyd, John L. Oliver, Joey C. Eisenmann & Robert M. Malina, 2017. Bio-banding in Sport: Applications to competition, talent identification and strength and conditioning of youth athletes, National Strength and Conditioning Association, vol.39, 2 [Link](https://journals.lww.com/nsca-scj/Abstract/2017/04000/Bio_banding_in_Sport__Applications_to_Competition,.6.aspx)
 

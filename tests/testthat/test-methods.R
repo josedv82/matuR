@@ -44,8 +44,8 @@ test_that("maturity_offset warns about ages and only the measurements it uses", 
   d <- data_sample[1:2, ]
   d$`Fathers Height (CM)`[1] <- NA
   expect_silent(maturity_offset(d))
-  d$`Date of Birth`[1] <- as.POSIXct("2004-01-01", tz = "UTC")
-  expect_warning(maturity_offset(d), "8 to 16.*Athlete 1")
+  d$`Date of Birth`[1] <- as.POSIXct("2009-01-01", tz = "UTC")
+  expect_warning(maturity_offset(d), "8 to 16.*Athlete 01")
   expect_silent(maturity_offset(d, "moore1"))
 })
 
@@ -72,7 +72,7 @@ test_that("biological age of an average child is their age", {
 test_that("timing follows the difference in age", {
   out <- maturity_timing(data_sample)
   gap <- out$`Biological - Chronological Age`
-  expect_equal(out$Timing[out$Athlete == "Athlete 19"], "Early")
+  expect_equal(out$Timing[out$Athlete %in% c("Athlete 02", "Athlete 14")], c("Early", "Late"))
   expect_true(all(out$Timing[!is.na(gap) & abs(gap) < 1] == "On time"))
   expect_true(all(out$Timing[out$`% Adult Height` > 99.1] %in% c("Early", "Mature")))
 })
