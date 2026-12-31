@@ -17,6 +17,13 @@ Results differ from 0.0.1.0. Please recalculate any stored predictions.
 * Blank cells in extra columns no longer remove athletes.
 * Missing columns, text in numeric columns and testing dates before the date of birth now give clear errors.
 
+## Plots
+
+* `plot_puberty_stages()` labels every athlete. Most labels were previously missing.
+* Axes widen when an athlete falls outside the default range, instead of hiding them. In `plot_time_phv()` the "Diff" column no longer covers older athletes.
+* `plot_growth_male()` and `plot_growth_female()` give an error if the athlete is not in the data or is of the other gender.
+
 ## Other
 
-* Added tests.
+* Added tests, and automated checks on GitHub.
+* ggplot2 3.4.0 or later is now required. tidyr is no longer needed.

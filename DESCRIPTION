@@ -8,9 +8,8 @@ Encoding: UTF-8
 LazyData: true
 Imports: 
     dplyr,
-    ggplot2,
+    ggplot2 (>= 3.4.0),
     lubridate,
-    tidyr,
     magrittr,
     ggrepel
 Suggests:

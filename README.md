@@ -2,6 +2,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 ![](https://www.r-pkg.org/badges/version/matuR)
 ![](http://cranlogs.r-pkg.org/badges/grand-total/matuR)
+[![R-CMD-check](https://github.com/josedv82/matuR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/josedv82/matuR/actions/workflows/R-CMD-check.yaml)
 [![](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 
 # {matuR}
@@ -79,7 +80,15 @@ library(matuR)
 maturation_cm(data_sample)
 ```
 
-<img src="man/images/maturation_cm.PNG" width="800" />
+The first five athletes:
+
+| Athlete | Gender | Testing Date | Birth Year | Quarter | Age | Height (CM) | Estimated Adult Height (CM) | % Adult Height | Remaining Growth (CM) | Maturity Offset (years) | Age @ PHV | Maturity Category |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Athlete 1 | Male | 2020-07-01 | 2007 | Q1 | 13.5 | 163.2 | 176.8 | 92.4 | 13.5 | -1.1 | 14.6 | Mid-Pubertal |
+| Athlete 02 | Male | 2020-07-01 | 2006 | Q1 | 14.5 | 163.5 | 173.1 | 94.5 | 9.6 | -0.7 | 15.2 | Mid-Pubertal |
+| Athlete 03 | Male | 2020-07-01 | 2005 | Q1 | 15.5 | 166 | 172.6 | 96.2 | 6.6 | -0.3 | 15.8 | Late Pubertal |
+| Athlete 04 | Male | 2020-07-01 | 2005 | Q1 | 15.5 | 166.2 | 172.6 | 96.3 | 6.4 | -0.2 | 15.7 | Late Pubertal |
+| Athlete 05 | Male | 2020-07-01 | 2007 | Q1 | 13.5 | 178 | 196.2 | 90.7 | 18.2 | -1.1 | 14.6 | Mid-Pubertal |
 
 #### Plots
 

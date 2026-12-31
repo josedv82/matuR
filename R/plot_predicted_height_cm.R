@@ -14,9 +14,10 @@
 plot_predicted_height_cm <- function(data) {
 
   dat <- maturation_cm(data) %>%
+    dplyr::filter(!is.na(`Estimated Adult Height (CM)`)) %>%
     dplyr::mutate(`Error (CM)` = ifelse(Gender == "Male", 2.1 * 2.54, 1.7 * 2.54))
 
-  plot <- ggplot2::ggplot(data = dat, ggplot2::aes(x = `Estimated Adult Height (CM)`, y = reorder(Athlete, `Estimated Adult Height (CM)`))) +
+  plot <- ggplot2::ggplot(data = dat, ggplot2::aes(x = `Estimated Adult Height (CM)`, y = stats::reorder(Athlete, `Estimated Adult Height (CM)`))) +
     ggplot2::geom_pointrange(ggplot2::aes(xmin = `Estimated Adult Height (CM)` - `Error (CM)`, xmax = `Estimated Adult Height (CM)` + `Error (CM)`)) +
     ggplot2::facet_wrap(~Gender, scales = "free_y") +
     ggplot2::scale_x_continuous(breaks = seq(0, 300, by = 5)) +

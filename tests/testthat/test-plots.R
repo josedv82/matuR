@@ -1,0 +1,45 @@
+all_plots <- list(plot_maturity_offset, plot_puberty_stages, plot_time_phv,
+                  plot_predicted_height_cm, plot_predicted_height_in,
+                  function(x) plot_growth_male(x, "Athlete 02"),
+                  function(x) plot_growth_female(x, "Athlete 18"))
+
+# Draws the plot. ggplot2 warns here when it removes points or labels.
+draw <- function(plot) {
+  pdf(NULL)
+  on.exit(dev.off())
+  print(plot)
+}
+
+test_that("plots draw every athlete in the sample data without warnings", {
+  for (f in all_plots) expect_silent(draw(f(data_sample)))
+})
+
+test_that("plots leave out athletes whose results can't be calculated", {
+  d <- data_sample
+  d$`Fathers Height (CM)`[2] <- NA
+  for (f in all_plots[1:6]) {
+    expect_warning(p <- f(d), "Missing measurements.*Athlete 02")
+    expect_silent(draw(p))
+  }
+})
+
+test_that("athletes outside the usual ranges are still shown", {
+  d <- data_sample[c(1, 2, 15), ]
+  d$`Date of Birth`[1:2] <- as.POSIXct(c("2016-01-01", "2003-01-15"), tz = "UTC")
+  small <- c("Height1 (CM)", "Height2 (CM)")
+  d[1, small] <- 104
+  d[1, c("Sitting Height1 (CM)", "Sitting Height2 (CM)")] <- 98
+  d[1, c("Weight1 (KG)", "Weight2 (KG)")] <- 17
+  out <- maturation_cm(d)
+  expect_lt(out$`Maturity Offset (years)`[1], -4)
+  expect_lt(out$`% Adult Height`[1], 83)
+  expect_gt(out$Age[2], 16.8)
+  for (f in all_plots[1:5]) expect_silent(draw(f(d)))
+})
+
+test_that("growth charts check the athlete", {
+  expect_error(plot_growth_male(data_sample, "Nobody"), "not found.*Nobody")
+  expect_error(plot_growth_male(data_sample, "Athlete 18"), "male athletes.*Athlete 18")
+  expect_error(plot_growth_female(data_sample, "Athlete 08"), "female athletes.*Athlete 08")
+  expect_silent(draw(plot_growth_male(data_sample, c("Athlete 07", "Athlete 08"))))
+})

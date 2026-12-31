@@ -14,9 +14,10 @@
 plot_predicted_height_in <- function(data) {
 
   dat <- maturation_in(data) %>%
+    dplyr::filter(!is.na(`Estimated Adult Height (IN)`)) %>%
     dplyr::mutate(`Error (IN)` = ifelse(Gender == "Male", 2.1, 1.7))
 
-  plot <- ggplot2::ggplot(data = dat, ggplot2::aes(x = `Estimated Adult Height (IN)`, y = reorder(Athlete, `Estimated Adult Height (IN)`))) +
+  plot <- ggplot2::ggplot(data = dat, ggplot2::aes(x = `Estimated Adult Height (IN)`, y = stats::reorder(Athlete, `Estimated Adult Height (IN)`))) +
     ggplot2::geom_pointrange(ggplot2::aes(xmin = `Estimated Adult Height (IN)` - `Error (IN)`, xmax = `Estimated Adult Height (IN)` + `Error (IN)`)) +
     ggplot2::facet_wrap(~Gender, scales = "free_y") +
     ggplot2::scale_x_continuous(breaks = seq(0, 300, by = 5)) +

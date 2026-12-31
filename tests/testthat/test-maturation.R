@@ -66,18 +66,3 @@ test_that("unusable input is an error", {
   d$`Date of Birth`[1] <- d$`Testing Date`[1] + 86400
   expect_error(maturation_cm(d), "before Date of Birth for: Athlete 1")
 })
-
-test_that("every plot builds, including with incomplete athletes", {
-  d <- data_sample
-  d$`Fathers Height (CM)`[2] <- NA
-  pdf(NULL)
-  on.exit(dev.off())
-  for (data in list(data_sample, d)) {
-    for (f in list(plot_maturity_offset, plot_puberty_stages, plot_time_phv,
-                   plot_predicted_height_cm, plot_predicted_height_in,
-                   function(x) plot_growth_male(x, "Athlete 02"),
-                   function(x) plot_growth_female(x, "Athlete 18"))) {
-      expect_error(suppressWarnings(print(f(data))), NA)
-    }
-  }
-})
