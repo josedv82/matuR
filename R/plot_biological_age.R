@@ -35,9 +35,9 @@ plot_biological_age <- function(data) {
                       hjust = 0, vjust = 1, size = 3.2, fontface = "bold", color = ink_soft) +
     ggplot2::annotate("text", x = range[2] - 0.03 * diff(range), y = range[1] + 0.02 * diff(range), label = "Behind their age",
                       hjust = 1, vjust = 0, size = 3.2, fontface = "bold", color = ink_soft) +
-    # ggplot2 4 warns about named colours when there are no points
-    (if (nrow(dat) > 0) ggplot2::scale_fill_manual(values = timing_colors, breaks = names(timing_colors))) +
-    ggplot2::scale_shape_manual(values = c("Female" = 21, "Male" = 24)) +
+    # ggplot2 4 warns about named colours and shapes when there are no points
+    (if (nrow(dat) > 0) list(ggplot2::scale_fill_manual(values = timing_colors, breaks = names(timing_colors)),
+                             ggplot2::scale_shape_manual(values = c("Female" = 21, "Male" = 24)))) +
     ggplot2::scale_x_continuous(breaks = seq(0, 30, by = 1)) +
     ggplot2::scale_y_continuous(breaks = seq(0, 30, by = 1)) +
     ggplot2::coord_fixed(xlim = range, ylim = range, expand = FALSE) +
