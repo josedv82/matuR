@@ -94,30 +94,48 @@ warn_athletes <- function(athletes, affected, text) {
   }
 }
 
+# The values every method starts from, unrounded, one per row of `data`.
+measurements <- function(data) {
+  height <- (data$`Height1 (CM)` + data$`Height2 (CM)`) / 2
+  list(
+    male = data$Gender == "Male",
+    age = as.numeric(data$`Testing Date` - data$`Date of Birth`) / 365.25,
+    height = height,
+    weight = (data$`Weight1 (KG)` + data$`Weight2 (KG)`) / 2,
+    sitting = (data$`Sitting Height1 (CM)` + data$`Sitting Height2 (CM)`) / 2 -
+      data$`Bench Height (CM)`,
+    midparent = (data$`Mothers Height (CM)` + data$`Fathers Height (CM)`) / 2
+  )
+}
+
+# Khamis-Roche predicted adult height in cm, from the output of measurements()
+adult_height <- function(m) {
+  cm_per_in * khamis_roche(m$age, m$male, m$height / cm_per_in,
+                           m$weight * lb_per_kg, m$midparent / cm_per_in)
+}
+
+warn_adult_height <- function(data, adult) {
+  incomplete <- !stats::complete.cases(data)
+  warn_athletes(data$Athlete, incomplete,
+                "Missing measurements, so some results are NA for")
+  warn_athletes(data$Athlete, !incomplete & is.na(adult),
+                "Adult height can only be predicted from age 4 to 17.5, so it is NA for")
+}
+
 # One row per row of `data`, in the same order. `unit` is "CM" or "IN".
 # Values are only rounded once, for the output.
 compute_maturation <- function(data, unit) {
 
   data <- check_data(data)
 
-  male <- data$Gender == "Male"
-  age <- as.numeric(data$`Testing Date` - data$`Date of Birth`) / 365.25
-  height <- (data$`Height1 (CM)` + data$`Height2 (CM)`) / 2
-  weight <- (data$`Weight1 (KG)` + data$`Weight2 (KG)`) / 2
-  sitting <- (data$`Sitting Height1 (CM)` + data$`Sitting Height2 (CM)`) / 2 -
-    data$`Bench Height (CM)`
-  midparent <- (data$`Mothers Height (CM)` + data$`Fathers Height (CM)`) / 2
-
-  adult <- cm_per_in * khamis_roche(age, male, height / cm_per_in,
-                                    weight * lb_per_kg, midparent / cm_per_in)
-  offset <- mirwald_offset(age, male, height, sitting, weight)
+  m <- measurements(data)
+  age <- m$age
+  height <- m$height
+  adult <- adult_height(m)
+  offset <- mirwald_offset(age, m$male, height, m$sitting, m$weight)
   percent <- height / adult * 100
 
-  incomplete <- !stats::complete.cases(data)
-  warn_athletes(data$Athlete, incomplete,
-                "Missing measurements, so some results are NA for")
-  warn_athletes(data$Athlete, !incomplete & is.na(adult),
-                "Adult height can only be predicted from age 4 to 17.5, so it is NA for")
+  warn_adult_height(data, adult)
 
   in_unit <- function(x) round(if (unit == "IN") x / cm_per_in else x, 1)
 

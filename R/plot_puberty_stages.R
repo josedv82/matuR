@@ -1,6 +1,6 @@
 #' % Adult Height vs Maturity Offset in Years
 #'
-#' This function returns a scatterplot showing the % of adult height vs the maturity offset `(in years)`.
+#' This function returns a scatterplot showing the % of adult height vs the maturity offset `(in years)`. The shaded areas are the `"phv"` bands from `bio_bands()`: below 88%, 88 to 95% and above 95%.
 #'
 #' @param data A data frame. The object containing the raw data we wish to analize.
 #' @return A plot `(ggplot)`

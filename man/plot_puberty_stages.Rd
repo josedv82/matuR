@@ -13,7 +13,7 @@ plot_puberty_stages(data)
 A plot \code{(ggplot)}
 }
 \description{
-This function returns a scatterplot showing the \% of adult height vs the maturity offset \verb{(in years)}.
+This function returns a scatterplot showing the \% of adult height vs the maturity offset \verb{(in years)}. The shaded areas are the \code{"phv"} bands from \code{bio_bands()}: below 88\%, 88 to 95\% and above 95\%.
 }
 \examples{
 plot_puberty_stages(data_sample)

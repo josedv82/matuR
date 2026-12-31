@@ -10,6 +10,12 @@ Results differ from 0.0.1.0. Please recalculate any stored predictions.
 * Values are no longer rounded between steps, only in the final table.
 * `plot_predicted_height_cm()` and `plot_predicted_height_in()` now draw the full reported error (2.1 inches either side for males, 1.7 for females). It was previously halved.
 
+## New functions
+
+* `maturity_offset()` compares age at PHV from four methods: Mirwald, Moore 1, Moore 2 and the Fransen maturity ratio. `plot_phv_methods()` shows where they disagree.
+* `maturity_timing()` gives biological age, early, on time or late maturation, and height percentiles. `plot_biological_age()` shows biological against chronological age.
+* `bio_bands()` groups athletes with several published sets of bands or your own, and marks borderline athletes. `plot_bio_bands()` shows the groups.
+
 ## Input handling
 
 * `Gender` now accepts `"M"`, `"F"` and any letter case. Other values are an error. Previously anything other than `"Male"` was calculated as female.

@@ -43,3 +43,20 @@ test_that("growth charts check the athlete", {
   expect_error(plot_growth_female(data_sample, "Athlete 08"), "female athletes.*Athlete 08")
   expect_silent(draw(plot_growth_male(data_sample, c("Athlete 07", "Athlete 08"))))
 })
+
+test_that("new plots draw without warnings for every option", {
+  for (b in names(matuR:::band_schemes)) expect_silent(draw(plot_bio_bands(data_sample, b)))
+  expect_silent(draw(plot_bio_bands(data_sample, c(80, 85, 90, 95, 98))))
+  expect_silent(draw(plot_biological_age(data_sample)))
+  expect_silent(draw(plot_phv_methods(data_sample)))
+  expect_silent(draw(plot_phv_methods(data_sample, "moore2")))
+})
+
+test_that("new plots leave out athletes whose results can't be calculated", {
+  d <- data_sample
+  d$`Height1 (CM)`[2] <- NA
+  for (f in list(plot_bio_bands, plot_biological_age, plot_phv_methods)) {
+    expect_warning(p <- f(d), "Missing measurements.*Athlete 02")
+    expect_silent(draw(p))
+  }
+})

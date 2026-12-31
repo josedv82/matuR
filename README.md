@@ -13,7 +13,7 @@
 ## Intro
 Maturity profiling in young athletes is paramount for talent identification. The concept of [biobanding,](https://www.collinsdictionary.com/es/diccionario/ingles/biobanding) or grouping of athletes based on their biological development as opposed to their chronological age, has also been widely researched to enable comparison of physical attributes across young athletes as well as better adjustment of the training and competition demands athletes are exposed to. 
   
-The goal of this repository is to showcase **{matuR}**, a package that provides a simple framework for professionals working with young athletes to calculate and visualize common maturation metrics using not invasive methods. The two methods implemented are:
+The goal of this repository is to showcase **{matuR}**, a package that provides a simple framework for professionals working with young athletes to calculate and visualize common maturation metrics using not invasive methods. The two main methods are:
 
 **Prediction of age at Peak Height Velocity (PHV):** This method is based on research from Mirlwald et al and uses the following parameters:
 
@@ -130,6 +130,37 @@ plot_puberty_stages(data_sample)
 ```
 <img src="man/images/puberty_stages.png" width="600" />
 
+#### Comparing PHV Methods
+
+`maturity_offset()` estimates age at PHV with up to four methods: Mirwald, Moore 1 (sitting height), Moore 2 (standing height) and the Fransen maturity ratio. Moore 1 and Fransen are for males only. The sample data is not real, and some of its sitting heights are unusually short, which is why Fransen stands out here.
+
+```
+maturity_offset(data_sample)
+plot_phv_methods(data_sample)
+```
+<img src="man/images/phv_methods.png" width="600" />
+
+#### Biological Age and Timing
+
+`maturity_timing()` compares each athlete with the average child of the same age: biological age, early, on time or late maturation, and height percentile.
+
+```
+maturity_timing(data_sample)
+plot_biological_age(data_sample)
+```
+<img src="man/images/biological_age.png" width="600" />
+
+#### Bio-Banding
+
+`bio_bands()` groups athletes by % of adult height. Choose a published set of bands or use your own cut-offs. Borderline athletes are marked, because the error in predicted height could move them to the next band.
+
+```
+bio_bands(data_sample, bands = "phv")
+bio_bands(data_sample, bands = c(87, 93))
+plot_bio_bands(data_sample)
+```
+<img src="man/images/bio_bands.png" width="600" />
+
 ## Considerations
 
 It is beyond the scope of this package to discuss some of the pros and cons of using these methods. However, users should be aware of aspects regarding validity and reliability to better interpret results. Likewise, these methods have been validated in very specific populations, therefore professionals using it with athletes from different countries and ethnicities should be cautious when interpreting results. 
@@ -146,6 +177,10 @@ The methods behind the calculations implemented as part of the functions in this
 * Khamis, H. J., & Roche, A. F, 1994. Predicting adult height without using skeletal age: The Khamis-Roche method. Pediatrics, 94, 504–507 [Link](https://pubmed.ncbi.nlm.nih.gov/7936860/). Weight coefficients as corrected in the erratum: Pediatrics, 1995, 95(3), 457  
 
 * Mirwald, R.L., Baxter-Jones, A.D.G., Bailey, D.A., & Beunen, G.P., 2002. An assessment of maturity from anthropometric measurements. Medicine and Science Sports Exercise, 34,4, pp. 689–694. [Link](https://pubmed.ncbi.nlm.nih.gov/11932580/)
+
+* Moore, S.A., McKay, H.A., Macdonald, H., Nettlefold, L., Baxter-Jones, A.D.G., Cameron, N., & Brasher, P.M.A., 2015. Enhancing a somatic maturity prediction model. Medicine and Science in Sports and Exercise, 47(8), 1755-1764.
+
+* Fransen, J., et al., 2018. Improving the prediction of maturity from anthropometric variables using a maturity ratio. Pediatric Exercise Science, 30(2), 296-307. [Link](https://doi.org/10.1123/pes.2017-0009)
 
 * Sean P. Cumming, Rhodri S. Lloyd, John L. Oliver, Joey C. Eisenmann & Robert M. Malina, 2017. Bio-banding in Sport: Applications to competition, talent identification and strength and conditioning of youth athletes, National Strength and Conditioning Association, vol.39, 2 [Link](https://journals.lww.com/nsca-scj/Abstract/2017/04000/Bio_banding_in_Sport__Applications_to_Competition,.6.aspx)
 
