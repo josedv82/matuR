@@ -15,6 +15,9 @@ Results differ from 0.0.1.0. Please recalculate any stored predictions.
 * All plots and the athlete report have a new design, with clearer labels, legends and colours that are easier to tell apart with colour blindness. They are still `ggplot` objects, so you can change them.
 * Plots of predicted height and maturity offset now show each value. The growth chart shows the likely range of the predicted adult height.
 * `plot_biological_age()` and `plot_puberty_stages()` name fewer athletes when there are more than 30, so the points can be read.
+* `plot_puberty_stages()` names every athlete in squads of up to 30. Most names were previously missing.
+* Axes widen when an athlete falls outside the default range, instead of hiding them.
+* `plot_growth_male()` and `plot_growth_female()` give an error if the athlete is not in the data or is of the other gender.
 
 ## New functions
 
@@ -41,12 +44,6 @@ Results differ from 0.0.1.0. Please recalculate any stored predictions.
 * Athletes with missing measurements, or outside the ages covered by Khamis-Roche, are kept with `NA` results and a warning. Previously they were dropped silently.
 * Blank cells in extra columns no longer remove athletes.
 * Missing columns, text in numeric columns and testing dates before the date of birth now give clear errors.
-
-## Plots
-
-* `plot_puberty_stages()` labels every athlete. Most labels were previously missing.
-* Axes widen when an athlete falls outside the default range, instead of hiding them. In `plot_time_phv()` the "Diff" column no longer covers older athletes.
-* `plot_growth_male()` and `plot_growth_female()` give an error if the athlete is not in the data or is of the other gender.
 
 ## Other
 
