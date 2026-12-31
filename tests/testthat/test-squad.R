@@ -76,6 +76,7 @@ test_that("squad plots draw without warnings", {
   grown[c("Height1 (CM)", "Height2 (CM)")] <- 172
   expect_true(is.na(maturity_timing(grown)$`Biological Age`))
   expect_silent(draw(plot_selection_bias(grown)))
+  expect_silent(draw(plot_biological_age(grown)))
 })
 
 test_that("athlete_report saves one page for every kind of athlete", {

@@ -38,7 +38,8 @@ plot_selection_bias <- function(data, season_start = 1) {
 
   plot +
     ggplot2::facet_wrap(~Gender) +
-    ggplot2::scale_color_manual(values = c("Early" = "darkorange2", "On time" = "deepskyblue4", "Late" = "purple4")) +
+    # ggplot2 4 warns about named colours when there are no points
+    (if (nrow(dat) > 0) ggplot2::scale_color_manual(values = c("Early" = "darkorange2", "On time" = "deepskyblue4", "Late" = "purple4"))) +
     ggplot2::scale_x_continuous(limits = c(0, 1), breaks = c(0.125, 0.875), labels = c("Oldest", "Youngest"), expand = c(0.03, 0)) +
     ggplot2::ylim(-limit, limit + 0.8) +
     ggplot2::ylab("Biological - Chronological Age (Years) \n") + ggplot2::xlab("\n Date of birth in the selection year") +

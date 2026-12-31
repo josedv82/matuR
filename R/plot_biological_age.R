@@ -26,7 +26,8 @@ plot_biological_age <- function(data) {
     ggplot2::geom_abline(slope = 1, intercept = 0, color = "grey50", linetype = 2) +
     ggplot2::geom_point(ggplot2::aes(color = Timing, shape = Gender), size = 3) +
     ggrepel::geom_text_repel(ggplot2::aes(label = Athlete), size = 3, seed = 1, max.overlaps = Inf, segment.color = "grey60") +
-    ggplot2::scale_color_manual(values = c("Early" = "darkorange2", "On time" = "deepskyblue4", "Late" = "purple4")) +
+    # ggplot2 4 warns about named colours when there are no points
+    (if (nrow(dat) > 0) ggplot2::scale_color_manual(values = c("Early" = "darkorange2", "On time" = "deepskyblue4", "Late" = "purple4"))) +
     ggplot2::coord_fixed(xlim = range, ylim = range) +
     ggplot2::ylab("Biological Age (Years) \n") + ggplot2::xlab("\n Chronological Age (Years)") +
     ggplot2::labs(title = "Biological vs Chronological Age",
