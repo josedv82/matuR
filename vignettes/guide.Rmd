@@ -10,7 +10,7 @@ vignette: >
 ---
 
 ```{r setup, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "", fig.width = 7.5, fig.height = 5, dpi = 80, out.width = "100%")
+knitr::opts_chunk$set(collapse = TRUE, comment = "", fig.width = 7.5, fig.height = 5, dpi = 110, out.width = "100%")
 ```
 
 Two athletes of the same age can be years apart in physical development. This guide shows how to use `matuR` to measure that, and what to do with the results. All the athletes in the examples are invented.
@@ -24,9 +24,9 @@ library(matuR)
 | Question | Function | Plot |
 | --- | --- | --- |
 | How tall will they be, and how close are they? | `maturation_cm()`, `maturation_in()` | `plot_predicted_height_cm()`, `plot_growth_male()`, `plot_growth_female()` |
-| When is their growth spurt? | `maturity_offset()` | `plot_phv_methods()` |
+| When is their growth spurt? | `maturity_offset()` | `plot_phv_methods()`, `plot_time_phv()`, `plot_maturity_offset()` |
 | Are they early or late for their age? | `maturity_timing()` | `plot_biological_age()` |
-| Who should train or play together? | `bio_bands()` | `plot_bio_bands()` |
+| Who should train or play together? | `bio_bands()` | `plot_bio_bands()`, `plot_puberty_stages()` |
 | How fast are they growing now? | `growth_rate()`, `sitar_phv()` | `plot_growth_rate()` |
 | Does our squad favour older or early maturing athletes? | `selection_bias()` | `plot_selection_bias()` |
 | What do I show to the athlete, parents or coaches? | `athlete_report()` | |
@@ -41,15 +41,29 @@ Every result depends on the measurements, and small errors matter.
 * Measure the parents if you can. If they told you their height instead, correct it first with `adjust_parent_heights()`, because people tend to say they are taller than they are.
 * Repeat every 3 to 6 months, and use exactly the same name for the athlete each time.
 
-Your data needs the same columns as `data_sample`, with one row per athlete:
+## 2. Load your data
+
+Fill in the [Excel template](https://github.com/josedv82/matuR/blob/master/man/images/template.xlsx) with one row per athlete, and read it into R:
+
+```{r, eval = FALSE}
+squad <- readxl::read_excel("my_squad.xlsx")
+```
+
+The names of the columns must stay the same. Extra columns are ignored. These are the ones needed:
 
 ```{r}
 names(data_sample)
 ```
 
-If your data has several visits per athlete, like `data_visits`, use `latest_visit()` to keep the most recent.
+The package has three sample datasets with these columns, used in the examples below:
 
-## 2. Get the main results
+* `data_sample`: 20 athletes, one row each.
+* `data_visits`: six of the same athletes, measured every 6 months.
+* `data_academy`: a larger squad of 90 athletes.
+
+If your data has several visits per athlete, like `data_visits`, use `latest_visit()` first to keep the most recent. Only the functions in section 7 and `athlete_report()` use all the visits.
+
+## 3. Get the main results
 
 ```{r}
 results <- maturation_cm(data_sample)
@@ -63,37 +77,67 @@ The two most useful numbers are:
 
 Both are estimates. The predicted adult height can be wrong by about 5 cm for an athlete, and the age at PHV by a year or more.
 
-## 3. Check the growth spurt with several methods
+`maturation_in()` gives the same results in inches.
 
-```{r}
+```{r predicted-height}
+plot_predicted_height_cm(data_sample)
+```
+
+To see one athlete on the growth chart, use `plot_growth_male()` or `plot_growth_female()`:
+
+```{r growth-chart}
+plot_growth_male(data_sample, "Athlete 08")
+```
+
+## 4. Find the growth spurt
+
+These plots show how far each athlete is from PHV with the Mirwald method:
+
+```{r time-to-phv}
+plot_time_phv(data_sample)
+```
+
+```{r maturity-offset}
+plot_maturity_offset(data_sample)
+```
+
+No method is exact, so compare several. Moore 1 and Fransen are for males only.
+
+```{r phv-methods}
 plot_phv_methods(data_sample)
 ```
 
 If one method is far from the others, check the measurements first, above all sitting height. Methods that agree can still be wrong: they all tend to say too late for early maturers, and too early for late maturers.
 
-## 4. Find early and late maturers
+## 5. Find early and late maturers
 
-```{r, fig.height = 5.5}
+```{r biological-age, fig.height = 5.5}
 plot_biological_age(data_sample)
 ```
 
 Athletes above the shaded area are early and those below are late. Late maturers are easily overlooked, because they compete against more developed athletes of the same age. For girls, the results are about 0.2 to 0.5 years too low: see `?maturity_timing`.
 
-## 5. Group athletes by maturity
+## 6. Group athletes by maturity
 
-```{r}
+```{r bio-bands}
 plot_bio_bands(data_sample, bands = "phv")
 ```
 
 Hollow points are borderline: they could belong to the next group. Decide those with the coaches. Bio-banding works best as an addition to age groups, not to replace them.
 
+`plot_puberty_stages()` shows the same groups together with the distance to PHV:
+
+```{r puberty-stages}
+plot_puberty_stages(data_sample)
+```
+
 There is no agreed set of bands. See `?bio_bands` for the published ones, or use your own cut-offs.
 
-## 6. Follow growth over time
+## 7. Follow growth over time
 
 Repeated measurements tell you more than any formula used once.
 
-```{r}
+```{r growth-rate}
 plot_growth_rate(data_visits)
 ```
 
@@ -105,9 +149,9 @@ Fast growth, above about 7.2 cm per year, has been linked to more injuries in ac
 
 `sitar_phv()` is best to confirm the growth spurt once it has passed. Before that it is no more accurate than the other methods.
 
-## 7. Look at your squad
+## 8. Look at your squad
 
-```{r}
+```{r selection-bias}
 plot_selection_bias(data_academy)
 ```
 
@@ -117,13 +161,15 @@ selection_bias(data_academy)
 
 In this invented academy, more athletes were born early in the year than late, and the boys are on average ahead in maturity. These are two separate problems. If your selection year starts in September, use `season_start = 9`.
 
-## 8. Share the results
+## 9. Share the results
 
-```{r, eval = FALSE}
-athlete_report(data_visits, "Athlete 05", file = "athlete_05.pdf")
+`athlete_report()` puts the main results on one page:
+
+```{r athlete-report, fig.width = 8.27, fig.height = 11.69, out.width = "75%"}
+athlete_report(data_visits, "Athlete 05")
 ```
 
-This saves a one-page PDF. To make one for every athlete:
+Give a file name to save it as a PDF. To make one for every athlete:
 
 ```{r, eval = FALSE}
 for (name in unique(data_visits$Athlete)) {
