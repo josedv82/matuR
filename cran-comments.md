@@ -9,6 +9,7 @@
 
 * GitHub Actions: Windows, macOS and Ubuntu with the release version of R
 * GitHub Actions: Ubuntu with R-devel and the previous release
+* win-builder: Windows with R-devel
 
 ## R CMD check results
 
