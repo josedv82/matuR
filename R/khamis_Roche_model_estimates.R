@@ -5,7 +5,7 @@
 #'
 #' The weight coefficients include the correction published in Pediatrics, 1995, 95(3), 457.
 #'
-#' For further details visit \url{https://pubmed.ncbi.nlm.nih.gov/7936860/}
+#' For further details visit \url{https://doi.org/10.1542/peds.94.4.504}
 #'
 #' @format Data frame with 9 variables and 28 observations:
 #' \describe{
