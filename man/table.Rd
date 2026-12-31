@@ -30,6 +30,6 @@ A data frame containing model estimates and predictions by age from the Khamis-R
 
 The weight coefficients include the correction published in Pediatrics, 1995, 95(3), 457.
 
-For further details visit \url{https://doi.org/10.1542/peds.94.4.504}
+For further details see \doi{10.1542/peds.94.4.504}
 }
 \keyword{datasets}
