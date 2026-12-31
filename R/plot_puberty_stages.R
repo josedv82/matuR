@@ -1,6 +1,6 @@
 #' % Adult Height vs Maturity Offset in Years
 #'
-#' This function returns a scatterplot showing the % of adult height vs the maturity offset `(in years)`.
+#' This function returns a scatterplot showing the % of adult height vs the maturity offset `(in years)`. The shaded areas are the `"phv"` bands from `bio_bands()`: below 88%, 88 to 95% and above 95%. Athletes are named if there are 30 or fewer.
 #'
 #' @param data A data frame. The object containing the raw data we wish to analize.
 #' @return A plot `(ggplot)`
@@ -12,37 +12,41 @@
 
 plot_puberty_stages <- function(data) {
 
- plot <- maturation_cm(data) %>%
-   ggplot2::ggplot(ggplot2::aes(x = `Maturity Offset (years)`, y = `% Adult Height`, label = Athlete)) +
-   ggplot2::annotate("rect", xmin = -Inf, xmax = 4.5, ymin = 100, ymax = 102, fill = "black") +
-   ggplot2::annotate("rect", xmin = -Inf, xmax = 4.5, ymin = -Inf, ymax = 88, fill = "gray", alpha = 0.4) +
-   ggplot2::annotate("rect", xmin = -Inf, xmax = 4.5, ymin = 88, ymax = 95, fill = "gray", alpha = 0.6) +
-   ggplot2::annotate("rect", xmin = -Inf, xmax = 4.5, ymin = 95, ymax = 100, fill = "gray", alpha = 0.8) +
-   ggplot2::annotate("rect", xmin = 4.5, xmax = Inf, ymin = -Inf, ymax = Inf, fill = "white") +
-   ggplot2::annotate("text", x = 0, y = 101, label = "Growth Spurt", size = 3, color = "white") +
-   ggplot2::annotate("text", x = -2.7, y = 101, label = "Pre-Puberty", size = 3, color = "white") +
-   ggplot2::annotate("text", x = 2.7, y = 101, label = "Post-Puberty", size = 3, color = "white") +
-   ggplot2::annotate("text", x = -4, y = 85, label = "< 88%", size = 3, color = "black") +
-   ggplot2::annotate("text", x = -4, y = 91.5, label = "88-95%", size = 3, color = "black") +
-   ggplot2::annotate("text", x = -4, y = 97.5, label = "> 95%", size = 3, color = "black") +
-   ggplot2::geom_vline(xintercept = -1, color = "white") +
-   ggplot2::geom_vline(xintercept = 1, color = "white") +
-   ggrepel::geom_text_repel(nudge_x = 6, direction = "y", angle = 0, hjust = -1, segment.size = 0.01, point.padding = 1, segment.alpha = 0.1, size = 3, color = "black") +
-   ggplot2::geom_point(size = 2.5, alpha = 0.5, color = "red", shape = 21) +
-   ggplot2::ylim (83, 102) +
-   ggplot2::scale_x_continuous(limits = c(-4,5.5), breaks = seq(-4, 4, by = 1)) +
-   ggplot2::ylab("% Adult Height \n") + ggplot2::xlab("\n Maturity Offset (Years)") +
-   ggplot2::ggtitle("\n % Predicted Adult Height", subtitle =  "       Maturity Offset \n") +
-   ggplot2::theme_light() +
-   ggplot2::theme(panel.grid = ggplot2::element_blank(),
-         panel.border = ggplot2::element_blank(),
-         axis.title.x = ggplot2::element_text(color = "grey", hjust = 0.8),
-         axis.title.y = ggplot2::element_text(color = "grey", hjust = 0.8),
-         axis.text.y = ggplot2::element_blank(),
-         axis.ticks.y = ggplot2::element_blank(),
-         plot.subtitle = ggplot2::element_text(color = "darkgray"),
-         legend.title = ggplot2::element_blank())
+  dat <- maturation_cm(data) %>%
+    dplyr::filter(!is.na(`Maturity Offset (years)`), !is.na(`% Adult Height`))
 
- plot
+  many <- nrow(dat) > many_athletes
+
+  # Widen the default ranges when an athlete falls outside them
+  left <- min(-3, floor(dat$`Maturity Offset (years)`))
+  right <- max(3, ceiling(dat$`Maturity Offset (years)`))
+  bottom <- min(80, floor(dat$`% Adult Height`) - 1)
+  top <- max(101, dat$`% Adult Height` + 0.5)
+  header <- top + (top - bottom) * 0.05
+  shades <- blue_shades(3)
+
+  band <- function(ymin, ymax, fill, label) {
+    list(ggplot2::annotate("rect", xmin = left, xmax = right, ymin = ymin, ymax = ymax, fill = fill, color = "white", linewidth = 0.7),
+         ggplot2::annotate("text", x = left + 0.12, y = ymax - 0.5, label = label, hjust = 0, vjust = 1, size = 3, color = ink_soft))
+  }
+  stage <- function(x, label) {
+    ggplot2::annotate("text", x = x, y = header, label = label, size = 3.3, fontface = "bold", color = ink)
+  }
+
+  ggplot2::ggplot(dat, ggplot2::aes(x = `Maturity Offset (years)`, y = `% Adult Height`)) +
+    band(bottom, 88, shades[1], "Below 88%") +
+    band(88, 95, shades[2], "88 to 95%") +
+    band(95, top, shades[3], "Above 95%") +
+    ggplot2::annotate("segment", x = c(-1, 1), xend = c(-1, 1), y = bottom, yend = header + 0.4, color = "white", linewidth = 1) +
+    stage((left - 1) / 2, "Before growth spurt") + stage(0, "Growth spurt") + stage((right + 1) / 2, "After growth spurt") +
+    (if (!many) point_names(dat)) +
+    ring_point(shape = 21, fill = blue_dark) +
+    ggplot2::scale_x_continuous(limits = c(left, right), breaks = seq(left, right, by = 1), expand = c(0, 0),
+                                labels = function(x) ifelse(x == 0, "PHV", sprintf("%+d", as.integer(x)))) +
+    ggplot2::scale_y_continuous(limits = c(bottom, header + 0.8), breaks = seq(0, 100, by = 5), expand = c(0, 0)) +
+    ggplot2::labs(title = "Puberty stages", subtitle = "% of predicted adult height, and years from the growth spurt",
+                  x = "Years from PHV", y = "% of predicted adult height",
+                  caption = if (many) paste("Names are only shown for up to", many_athletes, "athletes")) +
+    theme_matur(grid = "none")
 
 }

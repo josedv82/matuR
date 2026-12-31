@@ -1,7 +1,7 @@
 #' A sample dataset for demostration purposes.
 #'
 #' @details
-#' A data frame containing unreal sample data for demostration purposes only. It also serves as an example for a template of how user collected data should look.
+#' A data frame containing unreal sample data (invented athletes with realistic proportions) for demostration purposes only. It also serves as an example for a template of how user collected data should look.
 #' Use this dataset to learn about the functions on this package.
 #'
 #' @format Data frame with 13 variables and 20 observations:
@@ -16,7 +16,7 @@
 #'    \item{`Height2 (CM)`}{A number. Height in cms. Measurement 2.}
 #'    \item{`Sitting Height1 (CM)`}{A number. Length of the trunk in cms for a seated measurement. Measurement 1.}
 #'    \item{`Sitting Height2 (CM)`}{A number. Length of the trunk in cms for a seated measurement. Measurement 2.}
-#'    \item{`Bench Height2 (CM)`}{A number. If the sitting height is done using a chair or a bench, indicate its length, otherwise use 0.}
+#'    \item{`Bench Height (CM)`}{A number. If the sitting height is done using a chair or a bench, indicate its length, otherwise use 0.}
 #'    \item{`Mothers Height (CM)`}{A number. The standing height of the athlete's mother in cms.}
 #'    \item{`Fathers Height (CM)`}{A number. The standing height of the athlete's father in cms.}
 #'
@@ -25,3 +25,25 @@
 #'
 
 "data_sample"
+
+#' A sample dataset with several visits per athlete.
+#'
+#' @details
+#' Unreal sample data for six of the athletes in `data_sample`, measured every 6 months. It has the same columns as `data_sample`, with one row per athlete and visit. It serves as an example of the format needed by `growth_rate()` and `sitar_phv()`: use exactly the same name for an athlete in every visit.
+#'
+#' @format Data frame with 13 variables and 36 observations. See `data_sample` for the variables.
+#' @usage data_visits
+#'
+
+"data_visits"
+
+#' A sample dataset of a larger squad.
+#'
+#' @details
+#' Unreal sample data for an invented academy of 60 males and 30 females, to use with `selection_bias()`. As in many real academies, more athletes were born early in the year, and the males are on average ahead in maturity. It has the same columns as `data_sample`.
+#'
+#' @format Data frame with 13 variables and 90 observations. See `data_sample` for the variables.
+#' @usage data_academy
+#'
+
+"data_academy"

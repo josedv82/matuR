@@ -9,7 +9,7 @@ plot_growth_female(data, athlete)
 \arguments{
 \item{data}{A data frame. The object containing the raw data we wish to analize.}
 
-\item{athlete}{A character string with the name of the athlete we wish to plot.}
+\item{athlete}{A character string with the name of the athlete we wish to plot. Several names can be given. It is an error if an athlete is not in the data or is of the other gender.}
 }
 \value{
 A plot \code{(ggplot)}

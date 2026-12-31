@@ -1,0 +1,78 @@
+---
+output:
+  github_document:
+    df_print: kable
+    html_preview: false
+---
+
+<!-- README.md is made from this file and vignettes/guide.Rmd. Edit those, then run rmarkdown::render("README.Rmd") -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(fig.path = "man/images/guide-")
+guide <- readLines("vignettes/guide.Rmd", encoding = "UTF-8")
+guide <- guide[-seq_len(which(guide == "---")[2])]
+```
+
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+![](https://www.r-pkg.org/badges/version/matuR)
+![](http://cranlogs.r-pkg.org/badges/grand-total/matuR)
+[![R-CMD-check](https://github.com/josedv82/matuR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/josedv82/matuR/actions/workflows/R-CMD-check.yaml)
+[![](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
+
+# {matuR}
+### Athlete Maturation and Biobanding
+
+<img src="man/images/maturlogo.png" align="right" width="300" />
+
+**{matuR}** helps professionals who work with young athletes to calculate and visualize common maturation metrics, using simple measurements such as height, weight and the height of the parents.
+
+## Installation
+
+```
+#Install from CRAN 
+install.packages("matuR")
+
+#Install the development version from GitHub  
+install.packages("devtools")
+devtools::install_github("josedv82/matuR")
+```
+
+# A practical guide
+
+```{r, echo = FALSE, results = "asis"}
+cat(knitr::knit_child(text = guide, quiet = TRUE), sep = "\n")
+```
+
+## Acknowledgement
+
+I'd like to thank [Jorge Arede](https://www.researchgate.net/profile/Jorge_Arede) for his contribution and valuable feedback.
+
+## References
+The methods behind the calculations implemented as part of the functions in this package rely heavily on the following research:
+
+* Khamis, H. J., & Roche, A. F, 1994. Predicting adult height without using skeletal age: The Khamis-Roche method. Pediatrics, 94, 504–507 [Link](https://pubmed.ncbi.nlm.nih.gov/7936860/). Weight coefficients as corrected in the erratum: Pediatrics, 1995, 95(3), 457  
+
+* Mirwald, R.L., Baxter-Jones, A.D.G., Bailey, D.A., & Beunen, G.P., 2002. An assessment of maturity from anthropometric measurements. Medicine and Science Sports Exercise, 34,4, pp. 689–694. [Link](https://pubmed.ncbi.nlm.nih.gov/11932580/)
+
+* Moore, S.A., McKay, H.A., Macdonald, H., Nettlefold, L., Baxter-Jones, A.D.G., Cameron, N., & Brasher, P.M.A., 2015. Enhancing a somatic maturity prediction model. Medicine and Science in Sports and Exercise, 47(8), 1755-1764.
+
+* Fransen, J., et al., 2018. Improving the prediction of maturity from anthropometric variables using a maturity ratio. Pediatric Exercise Science, 30(2), 296-307. [Link](https://doi.org/10.1123/pes.2017-0009)
+
+* Cole, T.J., Donaldson, M.D.C., & Ben-Shlomo, Y., 2010. SITAR: a useful instrument for growth curve analysis. International Journal of Epidemiology, 39(6), 1558-1566.
+
+* Tuddenham, R.D., & Snyder, M.M., 1954. Physical growth of California boys and girls from birth to eighteen years. University of California Publications in Child Development, 1, 183-364.
+
+* Epstein, L.H., Valoski, A.M., Kalarchian, M.A., & McCurley, J., 1995. Do children lose and maintain weight easier than adults: a comparison of child and parent weight changes from six months to ten years. Obesity Research, 3(5), 411-417. [Link](https://doi.org/10.1002/j.1550-8528.1995.tb00170.x)
+
+* Hill, M., Scott, S., Malina, R.M., McGee, D., & Cumming, S.P., 2020. Relative age and maturation selection biases in academy football. Journal of Sports Sciences, 38(11-12), 1359-1367. [Link](https://doi.org/10.1080/02640414.2019.1649524)
+
+* Sean P. Cumming, Rhodri S. Lloyd, John L. Oliver, Joey C. Eisenmann & Robert M. Malina, 2017. Bio-banding in Sport: Applications to competition, talent identification and strength and conditioning of youth athletes, National Strength and Conditioning Association, vol.39, 2 [Link](https://journals.lww.com/nsca-scj/Abstract/2017/04000/Bio_banding_in_Sport__Applications_to_Competition,.6.aspx)
+
+* Johnson DM, Williams S, Bradley B, Sayer S, Fisher JM. Growing pains : Maturity associated variation in injury risk in academy football. Eur J Sport Sci . 2019:1–9. [Link](https://www.tandfonline.com/doi/abs/10.1080/17461391.2019.1633416)
+
+## Cite
+
+```
+citation("matuR")
+```
