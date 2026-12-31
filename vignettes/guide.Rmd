@@ -1,0 +1,148 @@
+---
+title: "A practical guide to matuR"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{A practical guide to matuR}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "", fig.width = 7.5, fig.height = 5, dpi = 80, out.width = "100%")
+show <- function(x, n = 5) knitr::kable(head(as.data.frame(x), n), row.names = FALSE)
+```
+
+Two athletes of the same age can be years apart in physical development. This guide shows how to use `matuR` to measure that, and what to do with the results. All the athletes in the examples are invented.
+
+```{r}
+library(matuR)
+```
+
+## Which function do I need?
+
+| Question | Function | Plot |
+| --- | --- | --- |
+| How tall will they be, and how close are they? | `maturation_cm()`, `maturation_in()` | `plot_predicted_height_cm()`, `plot_growth_male()`, `plot_growth_female()` |
+| When is their growth spurt? | `maturity_offset()` | `plot_phv_methods()` |
+| Are they early or late for their age? | `maturity_timing()` | `plot_biological_age()` |
+| Who should train or play together? | `bio_bands()` | `plot_bio_bands()` |
+| How fast are they growing now? | `growth_rate()`, `sitar_phv()` | `plot_growth_rate()` |
+| Does our squad favour older or early maturing athletes? | `selection_bias()` | `plot_selection_bias()` |
+| How good is a test result, given their maturity? | `adjusted_scores()` | `plot_adjusted_scores()` |
+| What do I show to the athlete, parents or coaches? | `athlete_report()` | |
+
+## 1. Measure well
+
+Every result depends on the measurements, and small errors matter.
+
+* Take height, sitting height and weight twice each time. The package uses the average.
+* Measure at the same time of day. People are shorter in the evening.
+* For sitting height, enter the height of the bench too, or 0 if the athlete sits on the floor.
+* Measure the parents if you can. If they told you their height instead, correct it first with `adjust_parent_heights()`, because people tend to say they are taller than they are.
+* Repeat every 3 to 6 months, and use exactly the same name for the athlete each time.
+
+Your data needs the same columns as `data_sample`, with one row per athlete:
+
+```{r}
+names(data_sample)
+```
+
+If your data has several visits per athlete, like `data_visits`, use `latest_visit()` to keep the most recent.
+
+## 2. Get the main results
+
+```{r}
+results <- maturation_cm(data_sample)
+show(results)
+```
+
+The two most useful numbers are:
+
+* **% Adult Height:** how much of their predicted adult height they have reached. This is the usual way to group athletes.
+* **Age @ PHV:** the age at peak height velocity, the fastest point of the growth spurt.
+
+Both are estimates. The predicted adult height can be wrong by about 5 cm for an athlete, and the age at PHV by a year or more.
+
+## 3. Check the growth spurt with several methods
+
+```{r}
+plot_phv_methods(data_sample)
+```
+
+If one method is far from the others, check the measurements first, above all sitting height. Methods that agree can still be wrong: they all tend to say too late for early maturers, and too early for late maturers.
+
+## 4. Find early and late maturers
+
+```{r, fig.height = 5.5}
+plot_biological_age(data_sample)
+```
+
+Athletes above the shaded area are early and those below are late. Late maturers are easily overlooked, because they compete against more developed athletes of the same age. For girls, the results are about 0.2 to 0.5 years too low: see `?maturity_timing`.
+
+## 5. Group athletes by maturity
+
+```{r}
+plot_bio_bands(data_sample, bands = "phv")
+```
+
+Hollow points are borderline: they could belong to the next group. Decide those with the coaches. Bio-banding works best as an addition to age groups, not to replace them.
+
+There is no agreed set of bands. See `?bio_bands` for the published ones, or use your own cut-offs.
+
+## 6. Follow growth over time
+
+Repeated measurements tell you more than any formula used once.
+
+```{r}
+plot_growth_rate(data_visits)
+```
+
+```{r}
+show(sitar_phv(data_visits), 6)
+```
+
+Fast growth, above about 7.2 cm per year, has been linked to more injuries in academy football. It is a good moment to look at training load.
+
+`sitar_phv()` is best to confirm the growth spurt once it has passed. Before that it is no more accurate than the other methods.
+
+## 7. Look at your squad
+
+```{r}
+plot_selection_bias(data_academy)
+```
+
+```{r}
+show(selection_bias(data_academy), 10)
+```
+
+In this invented academy, more athletes were born early in the year than late, and the boys are on average ahead in maturity. These are two separate problems. If your selection year starts in September, use `season_start = 9`.
+
+## 8. Put test results in context
+
+```{r, fig.height = 5.5}
+plot_adjusted_scores(data_academy, "Sprint 30 M (S)", lower_is_better = "Sprint 30 M (S)")
+```
+
+An arrow to the right means that the athlete is doing better than their age group suggests, given how mature they are. You need at least 20 athletes of the same gender. Remember to list the tests where lower is better, such as sprints.
+
+## 9. Share the results
+
+```{r, eval = FALSE}
+athlete_report(data_visits, "Athlete 05", file = "athlete_05.pdf")
+```
+
+This saves a one-page PDF. To make one for every athlete:
+
+```{r, eval = FALSE}
+for (name in unique(data_visits$Athlete)) {
+  athlete_report(data_visits, name, file = paste0(name, ".pdf"))
+}
+```
+
+Height, weight and maturity are personal data about children. Get consent, share each report only with those who need it, and take care with the words you use: late is not worse than early.
+
+## What these methods can't do
+
+* They were developed with small groups of mostly white children in North America, some of them many decades ago. Expect larger errors in other groups.
+* They give an estimate for one athlete, not a diagnosis. If you are worried about an athlete's growth, refer them to a doctor.
+* They should never be the only reason to select or release an athlete.

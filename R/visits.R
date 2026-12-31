@@ -41,3 +41,11 @@ latest_visit <- function(data) {
   data <- check_visits(data)
   data[!duplicated(data$Athlete, fromLast = TRUE), ]
 }
+
+check_one_row <- function(data) {
+  repeated <- unique(data$Athlete[duplicated(data$Athlete) & !is.na(data$Athlete)])
+  if (length(repeated) > 0) {
+    stop("More than one row for: ", paste(repeated, collapse = ", "),
+         ". Use latest_visit() first to keep one row per athlete.", call. = FALSE)
+  }
+}

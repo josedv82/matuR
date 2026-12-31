@@ -36,3 +36,18 @@
 #'
 
 "data_visits"
+
+#' A sample dataset of a larger squad with test results.
+#'
+#' @details
+#' Unreal sample data for an invented academy of 60 males and 30 females. As in many real academies, more athletes were born early in the year and most are ahead of average in maturity. It has the same columns as `data_sample`, plus two test results for `adjusted_scores()`.
+#'
+#' @format Data frame with 15 variables and 90 observations. See `data_sample` for the first 13 variables, and:
+#' \describe{
+#'    \item{`Jump (CM)`}{A number. Countermovement jump height in cms.}
+#'    \item{`Sprint 30 M (S)`}{A number. Time to sprint 30 metres in seconds. Lower is better.}
+#' }
+#' @usage data_academy
+#'
+
+"data_academy"

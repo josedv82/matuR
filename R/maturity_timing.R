@@ -34,6 +34,8 @@ biological_age <- function(male, percent) {
 #' @details
 #' Averages come from the CDC growth charts for the United States (see `curves`), so other populations may not be well represented. The % of adult height uses the Khamis-Roche prediction.
 #'
+#' **Girls come out slightly behind.** The two sources don't match exactly: Khamis-Roche predicts an average girl to be about 1 cm taller than in the growth charts. A completely average girl therefore gets a biological age 0.2 to 0.5 years below her real age, most of all from age 13. For boys the difference is under 0.2 years.
+#'
 #' Timing is `"Early"` when biological age is more than 1 year ahead of chronological age, `"Late"` when it is more than 1 year behind, and `"On time"` otherwise.
 #'
 #' Above 99% of adult height, biological age is `NA` because growth is almost finished. Timing is then `"Early"` if the athlete got there more than 1 year before the average child, and `"Mature"` otherwise.

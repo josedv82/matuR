@@ -71,3 +71,29 @@ data_visits <- data_visits[data_visits$Athlete %in% followed, ]
 data_visits <- data_visits[order(data_visits$Athlete, data_visits$`Testing Date`), ]
 
 usethis::use_data(data_sample, data_visits, overwrite = TRUE)
+
+# A larger squad for selection_bias() and adjusted_scores(). As in many
+# academies, more athletes are born early in the year and most are ahead of
+# average in maturity. Test results improve with age and maturity.
+n <- 90
+gender <- rep(c("Male", "Female"), c(60, 30))
+male <- gender == "Male"
+quarter <- sample(1:4, n, replace = TRUE, prob = c(0.45, 0.28, 0.17, 0.10))
+born <- as.Date(sprintf("%d-01-01", sample(2010:2013, n, replace = TRUE))) +
+  round((quarter - 1 + runif(n)) * 91)
+age <- as.numeric(test_day - born) / 365.25
+timing <- rnorm(n, ifelse(male, -0.8, -0.6), 0.9)
+intensity <- -0.08 * timing + rnorm(n, 0, 0.07)
+
+mother <- round(rnorm(n, 164, 5.5))
+father <- round(rnorm(n, 177.5, 6))
+adult <- (mother + father) / 2 + ifelse(male, 6.5, -6.5) + rnorm(n, 0, 3.5)
+trunk <- rnorm(n, 0, 0.007)
+build <- exp(rnorm(n, 0, 0.07))
+
+data_academy <- visit(0)
+grown <- age - 13.5 - timing
+data_academy$`Jump (CM)` <- round(ifelse(male, 30 + 2.6 * grown, 27 + 1.1 * grown) + rnorm(n, 0, 2.5), 1)
+data_academy$`Sprint 30 M (S)` <- round(ifelse(male, 4.75 - 0.13 * grown, 4.95 - 0.06 * grown) + rnorm(n, 0, 0.12), 2)
+
+usethis::use_data(data_academy, overwrite = TRUE)

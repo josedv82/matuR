@@ -30,6 +30,8 @@ Compares each athlete with the average child of the same age. Biological age is 
 \details{
 Averages come from the CDC growth charts for the United States (see \code{curves}), so other populations may not be well represented. The \% of adult height uses the Khamis-Roche prediction.
 
+\strong{Girls come out slightly behind.} The two sources don't match exactly: Khamis-Roche predicts an average girl to be about 1 cm taller than in the growth charts. A completely average girl therefore gets a biological age 0.2 to 0.5 years below her real age, most of all from age 13. For boys the difference is under 0.2 years.
+
 Timing is \code{"Early"} when biological age is more than 1 year ahead of chronological age, \code{"Late"} when it is more than 1 year behind, and \code{"On time"} otherwise.
 
 Above 99\% of adult height, biological age is \code{NA} because growth is almost finished. Timing is then \code{"Early"} if the athlete got there more than 1 year before the average child, and \code{"Mature"} otherwise.
