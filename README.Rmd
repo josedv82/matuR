@@ -8,35 +8,68 @@ output:
 <!-- README.md is made from this file and vignettes/guide.Rmd. Edit those, then run rmarkdown::render("README.Rmd") -->
 
 ```{r, include = FALSE}
+library(matuR)
 knitr::opts_chunk$set(fig.path = "man/images/guide-")
 guide <- readLines("vignettes/guide.Rmd", encoding = "UTF-8")
 guide <- guide[-seq_len(which(guide == "---")[2])]
+# Sharper plots than in the vignette, which has to stay small
+guide <- sub("dpi = 110", "dpi = 200", guide, fixed = TRUE)
 ```
 
+<img src="man/images/maturlogo.png" align="right" width="150" alt="matuR logo" />
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/license/mit)
-![](https://www.r-pkg.org/badges/version/matuR)
-![](https://cranlogs.r-pkg.org/badges/grand-total/matuR)
+# matuR
+
+### Athlete maturation and biobanding in R
+
+[![CRAN version](https://www.r-pkg.org/badges/version/matuR)](https://cran.r-project.org/package=matuR)
+[![Downloads](https://cranlogs.r-pkg.org/badges/grand-total/matuR)](https://cran.r-project.org/package=matuR)
 [![R-CMD-check](https://github.com/josedv82/matuR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/josedv82/matuR/actions/workflows/R-CMD-check.yaml)
-[![](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/license/mit)
 
-# {matuR}
-### Athlete Maturation and Biobanding
+Who is early, who is late, and who is about to grow? **matuR** turns simple measurements, such as height, weight and the height of the parents, into maturation metrics, plots and reports that coaches, athletes and parents can read.
 
-<img src="man/images/maturlogo.png" align="right" width="300" />
-
-**{matuR}** helps professionals who work with young athletes to calculate and visualize common maturation metrics, using simple measurements such as height, weight and the height of the parents.
-
-## Installation
-
+```{r gallery, include = FALSE, fig.width = 4.6, fig.height = 3.4, dpi = 200}
+# Simpler versions of the plots, which stay readable at half the width
+gallery <- function(plot, title) {
+  names <- vapply(plot$layers, function(layer) inherits(layer$geom, "GeomTextRepel"), logical(1))
+  plot$layers <- plot$layers[!names]
+  plot + ggplot2::labs(title = title, subtitle = NULL, caption = NULL) +
+    ggplot2::theme(plot.margin = ggplot2::margin(10, 26, 6, 8), plot.title.position = "plot")
+}
+gallery(plot_growth_male(data_sample, "Athlete 08"), "How tall will they be?")
+gallery(plot_bio_bands(data_sample[1:12, ], bands = "phv"), "Who should train together?")
+gallery(plot_growth_rate(data_visits, "Athlete 05"), "How fast are they growing?")
+late <- plot_biological_age(data_academy)
+late$coordinates <- ggplot2::coord_cartesian(xlim = late$coordinates$limits$x, ylim = late$coordinates$limits$y) # fill the width
+gallery(late, "Are they early or late for their age?") + ggplot2::guides(shape = "none")
 ```
-#Install from CRAN 
+
+<table>
+<tr>
+<td width="50%"><a href="#3-get-the-main-results"><img src="man/images/guide-gallery-1.png" alt="Growth chart with the predicted adult height" /></a></td>
+<td width="50%"><a href="#6-group-athletes-by-maturity"><img src="man/images/guide-gallery-2.png" alt="Athletes grouped by maturity" /></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="#7-follow-growth-over-time"><img src="man/images/guide-gallery-3.png" alt="Growth rate over time" /></a></td>
+<td width="50%"><a href="#5-find-early-and-late-maturers"><img src="man/images/guide-gallery-4.png" alt="Biological age compared with age" /></a></td>
+</tr>
+</table>
+
+## Quick start
+
+``` r
 install.packages("matuR")
+library(matuR)
 
-#Install the development version from GitHub  
-install.packages("devtools")
-devtools::install_github("josedv82/matuR")
+maturation_cm(data_sample)                  # main results
+plot_bio_bands(data_sample, bands = "phv")  # maturity groups
+athlete_report(data_visits, "Athlete 05")   # one-page report
 ```
+
+For the development version, use `devtools::install_github("josedv82/matuR")`.
+
+**Jump to:** [Which function do I need?](#which-function-do-i-need) · [Load your data](#2-load-your-data) · [Growth spurt](#4-find-the-growth-spurt) · [Bio-banding](#6-group-athletes-by-maturity) · [Injuries](#8-know-which-injuries-to-watch-for) · [Reports](#10-share-the-results) · [Limits](#what-these-methods-cant-do) · [References](#references)
 
 # A practical guide
 
