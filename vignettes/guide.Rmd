@@ -1,6 +1,8 @@
 ---
 title: "A practical guide to matuR"
-output: rmarkdown::html_vignette
+output:
+  rmarkdown::html_vignette:
+    df_print: kable
 vignette: >
   %\VignetteIndexEntry{A practical guide to matuR}
   %\VignetteEngine{knitr::rmarkdown}
@@ -9,7 +11,6 @@ vignette: >
 
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "", fig.width = 7.5, fig.height = 5, dpi = 80, out.width = "100%")
-show <- function(x, n = 5) knitr::kable(head(as.data.frame(x), n), row.names = FALSE)
 ```
 
 Two athletes of the same age can be years apart in physical development. This guide shows how to use `matuR` to measure that, and what to do with the results. All the athletes in the examples are invented.
@@ -53,7 +54,7 @@ If your data has several visits per athlete, like `data_visits`, use `latest_vis
 
 ```{r}
 results <- maturation_cm(data_sample)
-show(results)
+head(results, 5)
 ```
 
 The two most useful numbers are:
@@ -98,7 +99,7 @@ plot_growth_rate(data_visits)
 ```
 
 ```{r}
-show(sitar_phv(data_visits), 6)
+sitar_phv(data_visits)
 ```
 
 Fast growth, above about 7.2 cm per year, has been linked to more injuries in academy football. It is a good moment to look at training load.
@@ -112,7 +113,7 @@ plot_selection_bias(data_academy)
 ```
 
 ```{r}
-show(selection_bias(data_academy), 10)
+selection_bias(data_academy)
 ```
 
 In this invented academy, more athletes were born early in the year than late, and the boys are on average ahead in maturity. These are two separate problems. If your selection year starts in September, use `season_start = 9`.
